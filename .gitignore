@@ -1,0 +1,17 @@
+# 虚拟环境与构建产物
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# 本地配置（只提交 .env.example）
+.env
+
+# 运行期数据：工单库、调用链日志
+data/*.db
+data/*.db-journal
+data/*.db-wal
+data/*.db-shm
+logs/

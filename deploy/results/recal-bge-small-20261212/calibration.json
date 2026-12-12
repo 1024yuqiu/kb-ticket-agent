@@ -1,0 +1,141 @@
+{
+  "generated_at": "2026-12-12T07:23:23+08:00",
+  "method": "新阈值 = 跨文档块两两余弦相似度（有序对）中位数四舍五入到 0.01，须严格低于 4 个应答探针 top-1 最小值且探针全部命中；与二期为 bge-m3 定 0.55 的方法相同，不使用评测集",
+  "embed_model": "bge-small-zh-v1.5",
+  "embed_dim": 512,
+  "index": "deploy/data/kbta.db",
+  "index_chunks": 132,
+  "probes": [
+    {
+      "question": "年假有几天",
+      "expected_doc": "doc-01",
+      "top1_chunk": "doc-01#03",
+      "top1_doc": "doc-01",
+      "top1_score": 0.6773,
+      "hit": true,
+      "top3": [
+        {
+          "chunk_id": "doc-01#03",
+          "score": 0.6773
+        },
+        {
+          "chunk_id": "doc-01#01",
+          "score": 0.6057
+        },
+        {
+          "chunk_id": "doc-01#04",
+          "score": 0.6034
+        }
+      ]
+    },
+    {
+      "question": "出差住宿标准是多少",
+      "expected_doc": "doc-02",
+      "top1_chunk": "doc-02#02",
+      "top1_doc": "doc-02",
+      "top1_score": 0.7745,
+      "hit": true,
+      "top3": [
+        {
+          "chunk_id": "doc-02#02",
+          "score": 0.7745
+        },
+        {
+          "chunk_id": "doc-02#01",
+          "score": 0.6987
+        },
+        {
+          "chunk_id": "doc-02#03",
+          "score": 0.6539
+        }
+      ]
+    },
+    {
+      "question": "VPN 连不上怎么办",
+      "expected_doc": "doc-03",
+      "top1_chunk": "doc-03#04",
+      "top1_doc": "doc-03",
+      "top1_score": 0.6503,
+      "hit": true,
+      "top3": [
+        {
+          "chunk_id": "doc-03#04",
+          "score": 0.6503
+        },
+        {
+          "chunk_id": "doc-03#03",
+          "score": 0.6208
+        },
+        {
+          "chunk_id": "doc-04#07",
+          "score": 0.614
+        }
+      ]
+    },
+    {
+      "question": "打印机卡纸怎么处理",
+      "expected_doc": "doc-10",
+      "top1_chunk": "doc-10#08",
+      "top1_doc": "doc-10",
+      "top1_score": 0.7205,
+      "hit": true,
+      "top3": [
+        {
+          "chunk_id": "doc-10#08",
+          "score": 0.7205
+        },
+        {
+          "chunk_id": "doc-10#06",
+          "score": 0.7156
+        },
+        {
+          "chunk_id": "doc-10#02",
+          "score": 0.7147
+        }
+      ]
+    }
+  ],
+  "probe_top1_min": 0.6503,
+  "probe_top1_max": 0.7745,
+  "cross_doc": {
+    "pairs_ordered": 15962,
+    "min": 0.3282014223821372,
+    "max": 0.9397125510222033,
+    "percentiles": {
+      "1": 0.3787140891174834,
+      "10": 0.4551089725500233,
+      "50": 0.5478172870168456,
+      "90": 0.6534464958875219,
+      "99": 0.7616041842825774
+    }
+  },
+  "m3_reproduction": {
+    "index": "data/kbta.db",
+    "chunks": 132,
+    "pairs_ordered": 15962,
+    "min": 0.33428308347072594,
+    "max": 0.9348713965759424,
+    "percentiles": {
+      "1": 0.42458503519552754,
+      "10": 0.48002466534695976,
+      "50": 0.5521375687801547,
+      "90": 0.6430029925738319,
+      "99": 0.7770682885518968
+    },
+    "recorded_percentiles": {
+      "1": 0.425,
+      "10": 0.48,
+      "50": 0.552,
+      "90": 0.643,
+      "99": 0.777
+    },
+    "recorded_pairs": 15962,
+    "recorded_probe_top1": [
+      0.69,
+      0.77
+    ],
+    "recorded_threshold": 0.55
+  },
+  "threshold": 0.55,
+  "problems": []
+}

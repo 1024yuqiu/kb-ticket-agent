@@ -1,0 +1,9 @@
+# 部署件运行期产物，不进 git
+.venv/
+__pycache__/
+*.py[cod]
+# 模型大文件按 models/MANIFEST.json 用 fetch_model.py 下载并校验哈希
+models/*/model.onnx
+models/*/*.part
+# 部署用索引与运行库（rebuild_index.py 生成）
+data/

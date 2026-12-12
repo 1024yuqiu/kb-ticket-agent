@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "kb-ticket-agent"
+version = "0.1.0"
+description = "企业知识库 + 工单 Agent：带出处的文档问答，答不了自动建单、查进度、催办升级，全部能力以 MCP 工具提供（演示作品，数据全合成）"
+readme = "README.md"
+requires-python = ">=3.11"
+# 依赖保持最少：MCP 官方 Python SDK；Web 演示台复用 SDK 已带的 starlette/uvicorn。
+# 工单与审计库用标准库 sqlite3，无 ORM。
+dependencies = [
+    "mcp>=1.10,<2",
+    "starlette>=0.40",
+    "uvicorn>=0.30",
+]
+
+[project.scripts]
+kbta-mcp = "kbta.mcp_server.server:main"
+kbta-web = "kbta.web.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"kbta.web" = ["static/*"]

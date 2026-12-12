@@ -1,0 +1,44 @@
+{
+  "model_id": "bge-small-zh-v1.5",
+  "dim": 512,
+  "max_tokens": 512,
+  "pooling": "cls",
+  "normalize": true,
+  "dir": "bge-small-zh-v1.5",
+  "license": "MIT（BAAI/bge-small-zh-v1.5 模型卡）",
+  "note": "BAAI 官方仓库只发布 PyTorch / safetensors 权重，没有 ONNX；model.onnx 取自 Xenova/bge-small-zh-v1.5（官方权重的 ONNX 导出，fp32）。分词器、配置、池化配置取自 BAAI 官方仓库。两边仓库都按提交号钉死，下载后逐个校验 SHA-256。",
+  "files": [
+    {
+      "name": "model.onnx",
+      "url": "https://huggingface.co/Xenova/bge-small-zh-v1.5/resolve/75c43b069aac4d136ba6bc1122f995fedcfd2781/onnx/model.onnx",
+      "repo": "Xenova/bge-small-zh-v1.5",
+      "revision": "75c43b069aac4d136ba6bc1122f995fedcfd2781",
+      "size": 94851877,
+      "sha256": "69a0b846f4f116b5e6aabf9546ea6754d02264f3211a13a1bd69b31b8040749a"
+    },
+    {
+      "name": "tokenizer.json",
+      "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/tokenizer.json",
+      "repo": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "size": 439125,
+      "sha256": "48cea5d44424912a6fd1ea647bf4fe50b55ab8b1e5879c3275f80e339e8fae26"
+    },
+    {
+      "name": "config.json",
+      "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/config.json",
+      "repo": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "size": 776,
+      "sha256": "3853a7979202c348751b753e36f579c41d8da7d36af617d3d907e1fc9b441f2a"
+    },
+    {
+      "name": "pooling_config.json",
+      "url": "https://huggingface.co/BAAI/bge-small-zh-v1.5/resolve/7999e1d3359715c523056ef9478215996d62a620/1_Pooling/config.json",
+      "repo": "BAAI/bge-small-zh-v1.5",
+      "revision": "7999e1d3359715c523056ef9478215996d62a620",
+      "size": 190,
+      "sha256": "aaa8861589f80c961a03cc86c7eeaef7605c1676b9ab55329d33a304738769c6"
+    }
+  ]
+}

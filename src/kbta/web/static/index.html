@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1736">
+<title>问答 · 企业服务台 Agent 演示台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="qa">
+<div class="fiction-banner" role="note">
+  数据均为虚构，仅做演示用途
+  <small>屿杉科技有限公司及文档、人员、工单均为虚构，不对应任何真实企业</small>
+</div>
+<header class="top">
+  <a class="brand" href="/" aria-label="企业服务台 Agent 演示台 首页">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+    <span class="brand-text"><b>企业服务台 Agent</b><small>知识库问答 + 工单 · 演示台<span class="tag">五期</span></small></span>
+  </a>
+  <div class="nav-label">工作台</div>
+  <nav id="nav" aria-label="主导航">
+    <a href="/" class="active" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>问答</span></a>
+    <a href="/board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="11" rx="1.5"/></svg><span class="full">工单看板 · 演示控制台</span><span class="short">工单看板</span></a>
+    <a href="/scorecard"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>成绩单</span></a>
+  </nav>
+  <div class="side-note">
+    <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>合成数据环境</b>
+    公司、文档、人员、工单与评测题均为虚构；回答只依据已登记的公司文档。
+  </div>
+</header>
+<div class="page">
+<main>
+  <div class="page-head">
+    <div class="ph-text">
+      <div class="crumb">工作台<span class="sep">/</span>问答</div>
+      <h1>知识库问答</h1>
+      <p class="sub">员工提问，Agent 只依据公司文档作答并给出处；文档里查不到就拒答并自动建单，也能查工单进度、催办、转人工。</p>
+    </div>
+  </div>
+  <div class="grid">
+    <div class="col-main">
+      <section class="card" id="qa">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>提问</h2>
+        <form class="ask" id="ask-form" autocomplete="off">
+          <label class="who-wrap"><span>提问人</span><input type="text" id="requester" class="who" maxlength="64" value="demo-web" aria-label="提问人"></label>
+          <div class="ask-row">
+            <input type="text" id="question" maxlength="200" placeholder="请输入你的问题，例如：出差住宿报销标准是多少？" aria-label="提问输入框">
+            <button type="submit" class="primary" id="ask-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>提问</button>
+          </div>
+        </form>
+        <div class="chips-label">试试这些问题</div>
+        <div class="chips" id="chips">
+          <button type="button" data-q="出差住宿报销标准是多少？">出差住宿报销标准是多少？</button>
+          <button type="button" data-q="新电脑领用要走什么流程？">新电脑领用要走什么流程？</button>
+          <button type="button" data-q="会议室投影仪的灯泡是什么型号？">会议室投影仪的灯泡是什么型号？</button>
+          <button type="button" data-q="这个很急要报障，转人工">这个很急要报障，转人工</button>
+          <button type="button" data-q="我刚才那个单子怎么样了？">我刚才那个单子怎么样了？</button>
+          <button type="button" data-q="帮我催一下">帮我催一下</button>
+        </div>
+        <p class="placeholder">「提问人」是提问人标识（区分大小写）。问不到的问题会自动建单；同一问题再问不会重复建单；可以问工单进度、催办、转人工。</p>
+      </section>
+
+      <section class="card" id="answer">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg>回答区</h2>
+        <div class="answer-box idle" id="answer-box">
+          <div class="label" id="answer-label">等待提问</div>
+          <div id="answer-text">输入问题后点「提问」。回答只依据公司文档生成，关键结论后的 [n] 对应下方出处。</div>
+          <ol class="cites" id="cites"></ol>
+        </div>
+        <div class="metrics" id="metrics"></div>
+      </section>
+
+      <section class="card" id="refusal" hidden>
+        <h2><svg class="ic warn" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6l12.8 12.8"/></svg>拒答提示区</h2>
+        <div class="refuse-box">
+          <div class="label">拒答</div>
+          <div id="refusal-text"></div>
+          <div class="muted" id="refusal-reason"></div>
+        </div>
+      </section>
+
+      <section class="card" id="ticket-card" hidden>
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4z"/></svg>工单</h2>
+        <div class="ticket-box" id="ticket-box"></div>
+      </section>
+    </div>
+    <div class="col-side">
+      <section class="card" id="docs">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>知识库文档 <span class="count" id="docs-count"></span></h2>
+        <p class="placeholder">文档索引表中已登记的企业文档（均为虚构）。</p>
+        <ul class="doc-list" id="doc-list"><li class="muted loading-row"><span class="spinner" aria-hidden="true"></span>加载中…</li></ul>
+      </section>
+
+      <section class="card" id="scorecard">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>成绩单 <span class="count" id="sc-run-id"></span></h2>
+        <p class="placeholder" id="sc-note">加载中…</p>
+        <ul class="sc-mini" id="sc-mini"></ul>
+        <p class="placeholder more"><a href="/scorecard">完整成绩单（口径、样本量与逐题明细）</a> · 数据均为虚构，仅做演示用途</p>
+      </section>
+
+      <section class="card" id="console">
+        <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>演示控制台</h2>
+        <p class="clock-line">演示时钟<strong id="clock-now">—</strong></p>
+        <p class="placeholder">一键重置、拨快时钟、人工接管、催办、升级与调用链回放在 <a href="/board">工单看板</a> 页。</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer>数据均为虚构，仅做演示用途 · 问答页调用 kb_answer 同一服务函数（拒答自动建单）</footer>
+</div>
+<script src="/static/qa.js"></script>
+</body>
+</html>

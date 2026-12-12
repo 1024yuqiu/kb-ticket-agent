@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1736">
+<title>成绩单 · 企业服务台 Agent 演示台</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body data-page="scorecard">
+<div class="fiction-banner" role="note">
+  数据均为虚构，仅做演示用途
+  <small>屿杉科技有限公司及文档、人员、工单、评测题均为虚构，下列数字是合成数据环境里的实跑结果</small>
+</div>
+<header class="top">
+  <a class="brand" href="/" aria-label="企业服务台 Agent 演示台 首页">
+    <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg></span>
+    <span class="brand-text"><b>企业服务台 Agent</b><small>知识库问答 + 工单 · 演示台<span class="tag">五期</span></small></span>
+  </a>
+  <div class="nav-label">工作台</div>
+  <nav id="nav" aria-label="主导航">
+    <a href="/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>问答</span></a>
+    <a href="/board"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="18" rx="1.5"/><rect x="14" y="3" width="7" height="11" rx="1.5"/></svg><span class="full">工单看板 · 演示控制台</span><span class="short">工单看板</span></a>
+    <a href="/scorecard" class="active" aria-current="page"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><span>成绩单</span></a>
+  </nav>
+  <div class="side-note">
+    <b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>合成数据环境</b>
+    数字读 results/eval-report.json 原样展示，面板不重新计算。
+  </div>
+</header>
+<div class="page">
+<main>
+  <div class="page-head">
+    <div class="ph-text">
+      <div class="crumb">工作台<span class="sep">/</span>成绩单</div>
+      <h1>成绩单</h1>
+      <p class="sub">最近一次评测的实跑结果：答案正确率、检索与引用、拒答与转工单、成本和耗时，附口径说明与逐题明细。</p>
+    </div>
+  </div>
+
+  <section class="card" id="sc-run">
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>评测运行</h2>
+    <p class="placeholder" id="sc-status"><span class="spinner" aria-hidden="true"></span>加载中…</p>
+    <ul class="sc-meta" id="sc-meta"></ul>
+  </section>
+
+  <section class="card" id="sc-headline">
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>核心数字</h2>
+    <p class="placeholder">与 results/eval-report.md、README 数字表读同一份 results/eval-report.json，文字逐字一致。</p>
+    <div class="sc-grid" id="sc-grid"></div>
+  </section>
+
+  <section class="card" id="sc-basis">
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg>口径说明</h2>
+    <ul class="sc-meta basis">
+      <li>答案正确率：60 道有答案题，LLM 裁判逐条判定答案要点，全部要点命中才算答对；被拒答记答错。规则匹配作交叉核对，分歧题列在评测报告里供人工抽检。</li>
+      <li>检索命中率：应命中的来源文档是否进入检索结果前 k 名。引用正确率：作答题的引用里至少一条来自应命中文档。</li>
+      <li>拒答正确率：20 道文档外题正确拒答并自动建单。转工单准确率：该转的转了（文档外题拒答并建单）+ 不该转的没乱转（有答案题正常作答、不建单），80 题合并计分。</li>
+      <li>成本：问答单成本按每次问答的模型调用次数与输入 / 输出 token、按所用模型公开单价上限口径折算；工单侧成本是建单链路里的模型调用（本作品分类为规则分类，如实记 0）。耗时为墙钟实测，不抹平。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="sc-detail">
+    <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>逐题明细 <span class="count" id="sc-count"></span></h2>
+    <div class="sc-table-wrap">
+      <table class="sc-table">
+        <thead><tr><th>题号</th><th>类型</th><th>问题</th><th>结果</th><th>要点</th><th>检索</th><th>引用</th><th>工单</th><th>耗时</th></tr></thead>
+        <tbody id="sc-rows"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<footer>数据均为虚构，仅做演示用途 · 成绩单读 results/eval-report.json（scripts/run_eval.py 生成）</footer>
+</div>
+<script src="/static/scorecard.js"></script>
+</body>
+</html>

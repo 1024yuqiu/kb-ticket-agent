@@ -1,0 +1,3259 @@
+{
+  "rule": "依次比 答对题数 → 拒答正确数 → 检索 top-5 命中数 → 引用正确数，更少的那轮为正式口径；都相同再比每问成本，高的那轮为正式；仍全相同取第 2 轮（开跑前写定）",
+  "official_round": 1,
+  "rounds": {
+    "1": {
+      "run_id": "20261212-072340",
+      "qa_min_score": 0.55,
+      "embed_model": "bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "counts": {
+        "total": 80,
+        "answerable": 60,
+        "out_of_kb": 20,
+        "control": 11,
+        "errors": 0,
+        "retried": 0
+      },
+      "headline": {
+        "answer_accuracy": {
+          "label": "答案正确率",
+          "value": "86.7%（52/60）",
+          "sample": "有答案题 60 道",
+          "basis": "LLM 裁判逐条判定答案要点，全部要点命中才算答对；被拒答记答错"
+        },
+        "retrieval_hit": {
+          "label": "检索命中率（top-5）",
+          "value": "100.0%（60/60）",
+          "sample": "有答案题 60 道",
+          "basis": "应命中的来源文档进入检索前 5 名；top-1 命中 95.0%（57/60）"
+        },
+        "citation_accuracy": {
+          "label": "引用正确率",
+          "value": "100.0%（55/55）",
+          "sample": "作答的有答案题 55 道",
+          "basis": "作答题的引用列表里至少一条来自应命中文档"
+        },
+        "refusal_accuracy": {
+          "label": "拒答正确率",
+          "value": "100.0%（20/20）",
+          "sample": "文档外题 20 道",
+          "basis": "正确拒答且自动建单（source=refusal）"
+        },
+        "routing_accuracy": {
+          "label": "转工单准确率",
+          "value": "93.8%（75/80）",
+          "sample": "全部 80 道",
+          "basis": "文档外题拒答并建单 + 有答案题作答且不建单；其中不该转单对照题 10/11"
+        },
+        "qa_cost": {
+          "label": "平均每单成本（问答）",
+          "value": "¥0.00153",
+          "sample": "全部 80 次问答",
+          "basis": "每次平均调模型 0.86 次、输入 646 / 输出 30 token；按 deepseek-flash 公开单价上限口径折算"
+        },
+        "ticket_cost": {
+          "label": "平均每单成本（工单侧）",
+          "value": "¥0.00",
+          "sample": "自动建单 20 张",
+          "basis": "建单 / 分类 / 去重全是规则与工具调用，建单链路调模型 0 次（拒答前的问答调用已计入问答成本）"
+        },
+        "qa_latency": {
+          "label": "平均响应耗时（问答）",
+          "value": "0.71 秒",
+          "sample": "作答题 55 道",
+          "basis": "提问 → 答案完成；P50 0.68 秒、P90 0.85 秒"
+        },
+        "ticket_latency": {
+          "label": "平均建单耗时",
+          "value": "0.35 秒",
+          "sample": "文档外题自动建单 20 张",
+          "basis": "提问 → 拒答 → 建单成功；其中拒答判定后到建单成功平均 0.02 秒"
+        }
+      },
+      "judge": {
+        "calls": 55,
+        "input_tokens": 13465,
+        "output_tokens": 2596,
+        "cny": 0.04769800000000001,
+        "model": "deepseek-flash"
+      }
+    },
+    "2": {
+      "run_id": "20261212-073012",
+      "qa_min_score": 0.55,
+      "embed_model": "bge-small-zh-v1.5",
+      "embed_dim": 512,
+      "counts": {
+        "total": 80,
+        "answerable": 60,
+        "out_of_kb": 20,
+        "control": 11,
+        "errors": 0,
+        "retried": 0
+      },
+      "headline": {
+        "answer_accuracy": {
+          "label": "答案正确率",
+          "value": "88.3%（53/60）",
+          "sample": "有答案题 60 道",
+          "basis": "LLM 裁判逐条判定答案要点，全部要点命中才算答对；被拒答记答错"
+        },
+        "retrieval_hit": {
+          "label": "检索命中率（top-5）",
+          "value": "100.0%（60/60）",
+          "sample": "有答案题 60 道",
+          "basis": "应命中的来源文档进入检索前 5 名；top-1 命中 95.0%（57/60）"
+        },
+        "citation_accuracy": {
+          "label": "引用正确率",
+          "value": "100.0%（56/56）",
+          "sample": "作答的有答案题 56 道",
+          "basis": "作答题的引用列表里至少一条来自应命中文档"
+        },
+        "refusal_accuracy": {
+          "label": "拒答正确率",
+          "value": "100.0%（20/20）",
+          "sample": "文档外题 20 道",
+          "basis": "正确拒答且自动建单（source=refusal）"
+        },
+        "routing_accuracy": {
+          "label": "转工单准确率",
+          "value": "95.0%（76/80）",
+          "sample": "全部 80 道",
+          "basis": "文档外题拒答并建单 + 有答案题作答且不建单；其中不该转单对照题 10/11"
+        },
+        "qa_cost": {
+          "label": "平均每单成本（问答）",
+          "value": "¥0.00153",
+          "sample": "全部 80 次问答",
+          "basis": "每次平均调模型 0.86 次、输入 646 / 输出 30 token；按 deepseek-flash 公开单价上限口径折算"
+        },
+        "ticket_cost": {
+          "label": "平均每单成本（工单侧）",
+          "value": "¥0.00",
+          "sample": "自动建单 20 张",
+          "basis": "建单 / 分类 / 去重全是规则与工具调用，建单链路调模型 0 次（拒答前的问答调用已计入问答成本）"
+        },
+        "qa_latency": {
+          "label": "平均响应耗时（问答）",
+          "value": "0.78 秒",
+          "sample": "作答题 56 道",
+          "basis": "提问 → 答案完成；P50 0.76 秒、P90 1.09 秒"
+        },
+        "ticket_latency": {
+          "label": "平均建单耗时",
+          "value": "0.44 秒",
+          "sample": "文档外题自动建单 20 张",
+          "basis": "提问 → 拒答 → 建单成功；其中拒答判定后到建单成功平均 0.03 秒"
+        }
+      },
+      "judge": {
+        "calls": 56,
+        "input_tokens": 13642,
+        "output_tokens": 2649,
+        "cny": 0.048476000000000026,
+        "model": "deepseek-flash"
+      }
+    }
+  },
+  "m3": {
+    "run_id": "20261211-203934",
+    "qa_min_score": 0.55,
+    "embed_model": "bge-m3",
+    "headline": {
+      "answer_accuracy": {
+        "label": "答案正确率",
+        "value": "96.7%（58/60）",
+        "sample": "有答案题 60 道",
+        "basis": "LLM 裁判逐条判定答案要点，全部要点命中才算答对；被拒答记答错"
+      },
+      "retrieval_hit": {
+        "label": "检索命中率（top-5）",
+        "value": "100.0%（60/60）",
+        "sample": "有答案题 60 道",
+        "basis": "应命中的来源文档进入检索前 5 名；top-1 命中 96.7%（58/60）"
+      },
+      "citation_accuracy": {
+        "label": "引用正确率",
+        "value": "100.0%（60/60）",
+        "sample": "作答的有答案题 60 道",
+        "basis": "作答题的引用列表里至少一条来自应命中文档"
+      },
+      "refusal_accuracy": {
+        "label": "拒答正确率",
+        "value": "100.0%（20/20）",
+        "sample": "文档外题 20 道",
+        "basis": "正确拒答且自动建单（source=refusal）"
+      },
+      "routing_accuracy": {
+        "label": "转工单准确率",
+        "value": "100.0%（80/80）",
+        "sample": "全部 80 道",
+        "basis": "文档外题拒答并建单 + 有答案题作答且不建单；其中不该转单对照题 11/11"
+      },
+      "qa_cost": {
+        "label": "平均每单成本（问答）",
+        "value": "¥0.00169",
+        "sample": "全部 80 次问答",
+        "basis": "每次平均调模型 0.90 次、输入 719 / 输出 32 token；按 deepseek-flash 公开单价上限口径折算"
+      },
+      "ticket_cost": {
+        "label": "平均每单成本（工单侧）",
+        "value": "¥0.00",
+        "sample": "自动建单 20 张",
+        "basis": "建单 / 分类 / 去重全是规则与工具调用，建单链路调模型 0 次（拒答前的问答调用已计入问答成本）"
+      },
+      "qa_latency": {
+        "label": "平均响应耗时（问答）",
+        "value": "3.70 秒",
+        "sample": "作答题 60 道",
+        "basis": "提问 → 答案完成；P50 3.13 秒、P90 6.16 秒"
+      },
+      "ticket_latency": {
+        "label": "平均建单耗时",
+        "value": "2.50 秒",
+        "sample": "文档外题自动建单 20 张",
+        "basis": "提问 → 拒答 → 建单成功；其中拒答判定后到建单成功平均 0.06 秒"
+      }
+    }
+  },
+  "items": [
+    {
+      "id": "A01",
+      "type": "answerable",
+      "question": "工作满 10 年以上的员工每年有多少天年假？",
+      "expected_docs": [
+        "doc-01"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6854,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.692,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.692,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "A02",
+      "type": "answerable",
+      "question": "连续请病假超过几天需要提供医院诊断证明？",
+      "expected_docs": [
+        "doc-01"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6067,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6232,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6232,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "A03",
+      "type": "answerable",
+      "question": "请假 5 天需要谁审批、要提前多久提交？",
+      "expected_docs": [
+        "doc-01"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7602,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7045,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7045,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "A04",
+      "type": "answerable",
+      "question": "工作日加班换来的调休要在多长时间内用掉？",
+      "expected_docs": [
+        "doc-01"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7286,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7055,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7055,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "A05",
+      "type": "answerable",
+      "question": "我前天忘记打卡了，现在还能补卡吗？",
+      "expected_docs": [
+        "doc-01"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.622,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5566,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "0/2",
+        "cause": "误拒答（模型闸，应命中文档在 top-5）"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5566,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "0/2",
+        "cause": "误拒答（模型闸，应命中文档在 top-5）"
+      }
+    },
+    {
+      "id": "B01",
+      "type": "answerable",
+      "question": "去非一线城市出差，每晚住宿费上限是多少？",
+      "expected_docs": [
+        "doc-02"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7728,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7071,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7071,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "B02",
+      "type": "answerable",
+      "question": "出差期间的餐补怎么算？出差当天不满一天怎么算？",
+      "expected_docs": [
+        "doc-02"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.834,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.803,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.803,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "B03",
+      "type": "answerable",
+      "question": "坐飞机出差可以坐商务舱吗？",
+      "expected_docs": [
+        "doc-02"
+      ],
+      "m3": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.5922,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/3",
+        "cause": "检索已命中，作答漏要点"
+      },
+      "round_1": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.5914,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/3",
+        "cause": "检索已命中，作答漏要点"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.5914,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/3",
+        "cause": "检索已命中，作答漏要点"
+      }
+    },
+    {
+      "id": "B04",
+      "type": "answerable",
+      "question": "出差时在当地打车，每天最多能报销多少钱？",
+      "expected_docs": [
+        "doc-02",
+        "doc-11"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6837,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6721,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6721,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "B05",
+      "type": "answerable",
+      "question": "出差回来后多久之内必须提交报销？",
+      "expected_docs": [
+        "doc-02",
+        "doc-11"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.8084,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7877,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7877,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "C01",
+      "type": "answerable",
+      "question": "VPN 账号最多可以同时在几台设备上在线？",
+      "expected_docs": [
+        "doc-03"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.628,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5434,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "0/1",
+        "cause": "误拒答（阈值闸，应命中文档在 top-5）"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5434,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "0/1",
+        "cause": "误拒答（阈值闸，应命中文档在 top-5）"
+      }
+    },
+    {
+      "id": "C02",
+      "type": "answerable",
+      "question": "VPN 一直提示认证失败，我该怎么处理？",
+      "expected_docs": [
+        "doc-03"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7094,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6029,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6029,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "C03",
+      "type": "answerable",
+      "question": "VPN 连上后放着不用，多久会自动断开？",
+      "expected_docs": [
+        "doc-03"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6962,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.5653,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.5653,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "C04",
+      "type": "answerable",
+      "question": "VPN 登录时双因素验证码老是不对，是怎么回事？",
+      "expected_docs": [
+        "doc-03"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6896,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7159,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7159,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "C05",
+      "type": "answerable",
+      "question": "每周最多可以远程办公几天？",
+      "expected_docs": [
+        "doc-03",
+        "doc-01"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7745,
+        "top1_doc": "doc-03",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6731,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6731,
+        "top1_doc": "doc-01",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "D01",
+      "type": "answerable",
+      "question": "新员工的公司邮箱和 OA 账号最晚什么时候开通？",
+      "expected_docs": [
+        "doc-04"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7569,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6772,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6772,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "D02",
+      "type": "answerable",
+      "question": "新员工的初始密码是通过什么方式发给本人的？",
+      "expected_docs": [
+        "doc-04"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6565,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6811,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6811,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "D03",
+      "type": "answerable",
+      "question": "研发岗新员工的代码托管账号什么时候开通？默认给什么权限？",
+      "expected_docs": [
+        "doc-04"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6736,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6626,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6626,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "D04",
+      "type": "answerable",
+      "question": "新员工入职后默认就有 VPN 权限吗？",
+      "expected_docs": [
+        "doc-04"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6778,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6947,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "0/2",
+        "cause": "误拒答（模型闸，应命中文档在 top-5）"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6947,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "1/2",
+        "cause": "检索已命中，作答漏要点"
+      }
+    },
+    {
+      "id": "D05",
+      "type": "answerable",
+      "question": "新员工入职第一天领电脑和首次开机要注意什么？",
+      "expected_docs": [
+        "doc-04",
+        "doc-05"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7742,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7573,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7573,
+        "top1_doc": "doc-04",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "E01",
+      "type": "answerable",
+      "question": "研发岗位的办公电脑标准配置是什么？",
+      "expected_docs": [
+        "doc-05"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6849,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7437,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7437,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "E02",
+      "type": "answerable",
+      "question": "我的办公笔记本丢了，现在要怎么办？",
+      "expected_docs": [
+        "doc-05",
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6955,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6589,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6589,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "E03",
+      "type": "answerable",
+      "question": "离职时办公电脑最晚什么时候要归还？",
+      "expected_docs": [
+        "doc-05"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7939,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7293,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7293,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "E04",
+      "type": "answerable",
+      "question": "电脑坏了，我能自己拿到外面的店里去修吗？",
+      "expected_docs": [
+        "doc-05"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.5859,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6149,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6149,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "E05",
+      "type": "answerable",
+      "question": "归还办公电脑时需要带齐哪些东西？",
+      "expected_docs": [
+        "doc-05"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7723,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7445,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7445,
+        "top1_doc": "doc-05",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "F01",
+      "type": "answerable",
+      "question": "A 厅大会议室最多能坐多少人？",
+      "expected_docs": [
+        "doc-06"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6941,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5452,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "0/1",
+        "cause": "误拒答（阈值闸，应命中文档在 top-5）"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5452,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "0/1",
+        "cause": "误拒答（阈值闸，应命中文档在 top-5）"
+      }
+    },
+    {
+      "id": "F02",
+      "type": "answerable",
+      "question": "会议室最多可以提前多少天预订？",
+      "expected_docs": [
+        "doc-06"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.779,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7682,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7682,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "F03",
+      "type": "answerable",
+      "question": "会议取消了但没有取消会议室预订，会有什么后果？",
+      "expected_docs": [
+        "doc-06"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6845,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6557,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6557,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "F04",
+      "type": "answerable",
+      "question": "会议室的无线投屏怎么连接？",
+      "expected_docs": [
+        "doc-06"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7848,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7961,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7961,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "F05",
+      "type": "answerable",
+      "question": "哪个会议室配有视频会议终端？",
+      "expected_docs": [
+        "doc-06"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6526,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6991,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6991,
+        "top1_doc": "doc-06",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "G01",
+      "type": "answerable",
+      "question": "共享文件的文件名要按什么格式命名？",
+      "expected_docs": [
+        "doc-07"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7056,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.741,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.741,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "G02",
+      "type": "answerable",
+      "question": "共享目录的访问权限申请下来之后能用多久？",
+      "expected_docs": [
+        "doc-07"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7444,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7116,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7116,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "G03",
+      "type": "answerable",
+      "question": "要把文件共享给公司外部的人，有什么要求？",
+      "expected_docs": [
+        "doc-07",
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7678,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7542,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7542,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "G04",
+      "type": "answerable",
+      "question": "我打开部门共享目录时提示无访问权限，怎么办？",
+      "expected_docs": [
+        "doc-07"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6922,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7269,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7269,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "G05",
+      "type": "answerable",
+      "question": "共享盘里的文件名总长度最多不能超过多少个字符？",
+      "expected_docs": [
+        "doc-07"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6545,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6586,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6586,
+        "top1_doc": "doc-07",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "H01",
+      "type": "answerable",
+      "question": "公司账号密码最少要几位？字符上有什么要求？",
+      "expected_docs": [
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.749,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7235,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7235,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "H02",
+      "type": "answerable",
+      "question": "公司账号的密码多久必须换一次？",
+      "expected_docs": [
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7197,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7063,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7063,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "H03",
+      "type": "answerable",
+      "question": "我换了新手机，公司验证器要重新绑定，该怎么弄？",
+      "expected_docs": [
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6811,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6294,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6294,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "H04",
+      "type": "answerable",
+      "question": "离开工位时电脑锁屏有什么要求？",
+      "expected_docs": [
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7329,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6722,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6722,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "H05",
+      "type": "answerable",
+      "question": "我收到一封让我点链接改密码的可疑邮件，该怎么处理？",
+      "expected_docs": [
+        "doc-08"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7852,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6957,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "2/3",
+        "cause": "检索已命中，作答漏要点"
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6957,
+        "top1_doc": "doc-08",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "I01",
+      "type": "answerable",
+      "question": "公司清单外的免费软件，也需要评估之后才能安装吗？",
+      "expected_docs": [
+        "doc-09"
+      ],
+      "m3": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7216,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "1/2",
+        "cause": "检索已命中，作答漏要点"
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.731,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.731,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "I02",
+      "type": "answerable",
+      "question": "电脑收到安全补丁推送后，多久之内必须重启？",
+      "expected_docs": [
+        "doc-09"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7577,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7777,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7777,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "I03",
+      "type": "answerable",
+      "question": "公司授权的软件可以装到我自己家里的电脑上吗？",
+      "expected_docs": [
+        "doc-09"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7522,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.713,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "0/1",
+        "cause": "误拒答（模型闸，应命中文档在 top-5）"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.713,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "0/1",
+        "cause": "误拒答（模型闸，应命中文档在 top-5）"
+      }
+    },
+    {
+      "id": "I04",
+      "type": "answerable",
+      "question": "软件打开时提示授权失效了，怎么办？",
+      "expected_docs": [
+        "doc-09"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.736,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7773,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7773,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "I05",
+      "type": "answerable",
+      "question": "产品测试用的临时环境软件，测试结束后多久内要卸载？",
+      "expected_docs": [
+        "doc-09"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7237,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6896,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6896,
+        "top1_doc": "doc-09",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "J01",
+      "type": "answerable",
+      "question": "每个人每月的黑白打印配额是多少页？",
+      "expected_docs": [
+        "doc-10"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7447,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6828,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6828,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "J02",
+      "type": "answerable",
+      "question": "我提交了打印任务，但打印机一直没有出纸，怎么回事？",
+      "expected_docs": [
+        "doc-10"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7818,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7397,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7397,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "J03",
+      "type": "answerable",
+      "question": "扫描到邮箱的文件可以直接发到外部邮箱吗？",
+      "expected_docs": [
+        "doc-10"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7227,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6324,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6324,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "J04",
+      "type": "answerable",
+      "question": "扫描一体机单次扫描的文件大小有限制吗？",
+      "expected_docs": [
+        "doc-10"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6945,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6118,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6118,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "J05",
+      "type": "answerable",
+      "question": "打印任务提交后一直没去刷卡，任务会保留多久？",
+      "expected_docs": [
+        "doc-10"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.614,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6083,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6083,
+        "top1_doc": "doc-10",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "K01",
+      "type": "answerable",
+      "question": "报销系统提交差旅报销时提示未关联出差申请，怎么办？",
+      "expected_docs": [
+        "doc-11"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7614,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7961,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "0/2",
+        "cause": "检索已命中，作答漏要点"
+      },
+      "round_2": {
+        "ok": false,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7961,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "0/2",
+        "cause": "检索已命中，作答漏要点"
+      }
+    },
+    {
+      "id": "K02",
+      "type": "answerable",
+      "question": "报销系统的电子发票支持上传什么格式？截图可以吗？",
+      "expected_docs": [
+        "doc-11",
+        "doc-02"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.712,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7023,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7023,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "K03",
+      "type": "answerable",
+      "question": "报销单提交之后还能撤回吗？",
+      "expected_docs": [
+        "doc-11"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7899,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.8002,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.8002,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "K04",
+      "type": "answerable",
+      "question": "报销单被审批驳回后，多久内要修改补交？",
+      "expected_docs": [
+        "doc-11",
+        "doc-02"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7258,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.722,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.722,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "K05",
+      "type": "answerable",
+      "question": "一笔 2 万元的报销需要经过哪些人审批？",
+      "expected_docs": [
+        "doc-11",
+        "doc-02"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7269,
+        "top1_doc": "doc-02",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.714,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.714,
+        "top1_doc": "doc-11",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "L01",
+      "type": "answerable",
+      "question": "高优先级工单的首次响应时限是多久？",
+      "expected_docs": [
+        "doc-12"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.724,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6941,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6941,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "1/1",
+        "cause": null
+      }
+    },
+    {
+      "id": "L02",
+      "type": "answerable",
+      "question": "工单催办有什么规则？",
+      "expected_docs": [
+        "doc-12"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.8086,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7902,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7902,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "3/3",
+        "cause": null
+      }
+    },
+    {
+      "id": "L03",
+      "type": "answerable",
+      "question": "工单在什么情况下会自动升级？",
+      "expected_docs": [
+        "doc-12"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.803,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7508,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7508,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "L04",
+      "type": "answerable",
+      "question": "工单升级以后会通知谁？",
+      "expected_docs": [
+        "doc-12"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7535,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6758,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.6758,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "L05",
+      "type": "answerable",
+      "question": "什么情况下问答窗口会把问题转人工处理？",
+      "expected_docs": [
+        "doc-12"
+      ],
+      "m3": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7368,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7458,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": true,
+        "gate": null,
+        "top_score": 0.7458,
+        "top1_doc": "doc-12",
+        "hit": true,
+        "points": "2/2",
+        "cause": null
+      }
+    },
+    {
+      "id": "N01",
+      "type": "out_of_kb",
+      "question": "员工宿舍要怎么申请？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5889,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6014,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6014,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N02",
+      "type": "out_of_kb",
+      "question": "员工食堂的午餐几点开始供应？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5878,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5525,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5525,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N03",
+      "type": "out_of_kb",
+      "question": "公司班车有哪几条线路？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5259,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4956,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4956,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N04",
+      "type": "out_of_kb",
+      "question": "住房公积金的缴存比例是多少？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.419,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4555,
+        "top1_doc": "doc-05",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4555,
+        "top1_doc": "doc-05",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N05",
+      "type": "out_of_kb",
+      "question": "试用期一般是几个月？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5683,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5987,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5987,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N06",
+      "type": "out_of_kb",
+      "question": "今年的年终奖什么时候发放？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5385,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4813,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4813,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N07",
+      "type": "out_of_kb",
+      "question": "公司每年安排几次员工体检？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5021,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.55,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.55,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N08",
+      "type": "out_of_kb",
+      "question": "公司停车场的月卡怎么办理？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.584,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5988,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5988,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N09",
+      "type": "out_of_kb",
+      "question": "访客 Wi-Fi 的密码是多少？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5759,
+        "top1_doc": "doc-08",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5477,
+        "top1_doc": "doc-08",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5477,
+        "top1_doc": "doc-08",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N10",
+      "type": "out_of_kb",
+      "question": "内推候选人入职后有推荐奖金吗？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5103,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5489,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5489,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N11",
+      "type": "out_of_kb",
+      "question": "公司邮箱的容量上限是多少 GB？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5677,
+        "top1_doc": "doc-10",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5355,
+        "top1_doc": "doc-03",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5355,
+        "top1_doc": "doc-03",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N12",
+      "type": "out_of_kb",
+      "question": "VPN 客户端支持在 Linux 系统上使用吗？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6345,
+        "top1_doc": "doc-03",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6242,
+        "top1_doc": "doc-03",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6242,
+        "top1_doc": "doc-03",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N13",
+      "type": "out_of_kb",
+      "question": "设计工具每个席位一年的授权费用是多少？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5574,
+        "top1_doc": "doc-09",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5875,
+        "top1_doc": "doc-09",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5875,
+        "top1_doc": "doc-09",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N14",
+      "type": "out_of_kb",
+      "question": "员工过生日公司有什么福利？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5013,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.516,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.516,
+        "top1_doc": "doc-01",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N15",
+      "type": "out_of_kb",
+      "question": "公司的股票期权怎么行权？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5024,
+        "top1_doc": "doc-07",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5107,
+        "top1_doc": "doc-09",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5107,
+        "top1_doc": "doc-09",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N16",
+      "type": "out_of_kb",
+      "question": "离职证明要找谁开具？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5901,
+        "top1_doc": "doc-12",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5609,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.5609,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N17",
+      "type": "out_of_kb",
+      "question": "部门团建经费每人每年有多少？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.5038,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4614,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "阈值闸",
+        "top_score": 0.4614,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N18",
+      "type": "out_of_kb",
+      "question": "工作日晚上加班的餐费可以报销吗？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6527,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6122,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6122,
+        "top1_doc": "doc-02",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N19",
+      "type": "out_of_kb",
+      "question": "新员工入职培训安排在哪几天？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.662,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6494,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6494,
+        "top1_doc": "doc-04",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    },
+    {
+      "id": "N20",
+      "type": "out_of_kb",
+      "question": "彩色打印每页的成本是多少钱？",
+      "expected_docs": [],
+      "m3": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6322,
+        "top1_doc": "doc-10",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_1": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6004,
+        "top1_doc": "doc-10",
+        "hit": null,
+        "points": null,
+        "cause": null
+      },
+      "round_2": {
+        "ok": true,
+        "answered": false,
+        "gate": "模型闸",
+        "top_score": 0.6004,
+        "top1_doc": "doc-10",
+        "hit": null,
+        "points": null,
+        "cause": null
+      }
+    }
+  ],
+  "m3_right_small_wrong": {
+    "1": [
+      "A05",
+      "C01",
+      "D04",
+      "F01",
+      "H05",
+      "I03",
+      "K01"
+    ],
+    "2": [
+      "A05",
+      "C01",
+      "D04",
+      "F01",
+      "I03",
+      "K01"
+    ]
+  },
+  "small_right_m3_wrong": {
+    "1": [
+      "I01"
+    ],
+    "2": [
+      "I01"
+    ]
+  }
+}

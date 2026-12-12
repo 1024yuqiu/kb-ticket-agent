@@ -1,0 +1,7740 @@
+{
+ "meta": {
+  "run_id": "20261211-201549",
+  "started_at": "2026-12-11T20:15:49+08:00",
+  "finished_at": "2026-12-11T20:27:33+08:00",
+  "duration_s": 704.0414053999993,
+  "dataset_version": "1.0",
+  "dataset_created": "2026-12-11",
+  "dataset_method": "施工方（Kiro）依据 corpus/ 12 篇文档人工编写，每篇 5 道有答案题（共 60 道），另 20 道文档外题（文档里查不到答案，标准结果为拒答并自动建单）。有答案题中 11 道为「不该转单」对照题（措辞像报障，但答案在文档里，标准结果为正常作答、不建单）。演示剧情、冒烟自检与示例工单用到的问题不进本题集。",
+  "dataset_method_short": "施工方依据 12 篇合成文档人工编写",
+  "fiction_note": "数据均为虚构，仅做演示用途：题目依据虚构公司「屿杉科技有限公司」的 12 篇合成文档（corpus/）编写，不对应任何真实企业。",
+  "counts": {
+   "total": 80,
+   "answerable": 60,
+   "out_of_kb": 20,
+   "control": 11,
+   "errors": 0,
+   "retried": 0
+  },
+  "llm_model_configured": "deepseek-chat",
+  "llm_model_served": "deepseek-flash",
+  "judge_model_served": "deepseek-flash",
+  "embed_model": "bge-m3",
+  "embed_dim": 1024,
+  "embed_endpoint_kind": "Colab 临时会话自建端点（cloudflared 临时隧道，会话重启后地址会变）",
+  "index_documents": 12,
+  "index_chunks": 132,
+  "preflight": {
+   "dim": 1024,
+   "related": 0.7589307284087645,
+   "unrelated": 0.3544808987931343,
+   "gap": 0.4044498296156302
+  },
+  "qa_min_score": 0.55,
+  "qa_top_k": 5,
+  "pricing_basis": "DeepSeek 官方价目页（api-docs.deepseek.com/zh-cn/quick_start/pricing，2026-12-11 查阅）deepseek-flash 高峰时段、缓存未命中单价：输入 2 元 / 百万 token、输出 8 元 / 百万 token；按上限口径折算，不计缓存命中与空闲时段半价",
+  "judge": {
+   "calls": 60,
+   "input_tokens": 14615,
+   "output_tokens": 2807,
+   "cny": 0.05168600000000002,
+   "model": "deepseek-flash"
+  },
+  "spot_check": [
+   "B02",
+   "B04",
+   "B05",
+   "C04",
+   "D04",
+   "F01",
+   "F02",
+   "G01",
+   "I01",
+   "I02",
+   "J02",
+   "L02"
+  ]
+ },
+ "headline": [
+  {
+   "key": "answer_accuracy",
+   "label": "答案正确率",
+   "value": "98.3%（59/60）",
+   "sample": "有答案题 60 道",
+   "basis": "LLM 裁判逐条判定答案要点，全部要点命中才算答对；被拒答记答错"
+  },
+  {
+   "key": "retrieval_hit",
+   "label": "检索命中率（top-5）",
+   "value": "100.0%（60/60）",
+   "sample": "有答案题 60 道",
+   "basis": "应命中的来源文档进入检索前 5 名；top-1 命中 96.7%（58/60）"
+  },
+  {
+   "key": "citation_accuracy",
+   "label": "引用正确率",
+   "value": "100.0%（60/60）",
+   "sample": "作答的有答案题 60 道",
+   "basis": "引用里至少一条来自应命中文档；引用原文与索引块逐字一致 77/77 条"
+  },
+  {
+   "key": "refusal_accuracy",
+   "label": "拒答正确率",
+   "value": "100.0%（20/20）",
+   "sample": "文档外题 20 道",
+   "basis": "正确拒答且自动建单（source=refusal）"
+  },
+  {
+   "key": "routing_accuracy",
+   "label": "转工单准确率",
+   "value": "100.0%（80/80）",
+   "sample": "全部 80 道",
+   "basis": "文档外题拒答并建单 + 有答案题作答且不建单；其中不该转单对照题 11/11"
+  },
+  {
+   "key": "qa_cost",
+   "label": "平均每单成本（问答）",
+   "value": "¥0.00170",
+   "sample": "全部 80 次问答",
+   "basis": "每次平均调模型 0.90 次、输入 719 / 输出 32 token；按 deepseek-flash 公开单价上限口径折算"
+  },
+  {
+   "key": "ticket_cost",
+   "label": "平均每单成本（工单侧）",
+   "value": "¥0.00",
+   "sample": "自动建单 20 张",
+   "basis": "建单 / 分类 / 去重全是规则与工具调用，建单链路调模型 0 次（拒答前的问答调用已计入问答成本）"
+  },
+  {
+   "key": "qa_latency",
+   "label": "平均响应耗时（问答）",
+   "value": "2.79 秒",
+   "sample": "作答题 60 道",
+   "basis": "提问 → 答案完成；P50 2.68 秒、P90 3.16 秒"
+  },
+  {
+   "key": "ticket_latency",
+   "label": "平均建单耗时",
+   "value": "2.11 秒",
+   "sample": "文档外题自动建单 20 张",
+   "basis": "提问 → 拒答 → 建单成功；其中拒答判定后到建单成功平均 0.03 秒"
+  }
+ ],
+ "summary": {
+  "counts": {
+   "total": 80,
+   "answerable": 60,
+   "out_of_kb": 20,
+   "control": 11,
+   "errors": 0,
+   "retried": 0
+  },
+  "answer": {
+   "correct": 59,
+   "total": 60,
+   "points_hit": 110,
+   "points_total": 111,
+   "answered": 60,
+   "misrefused": 0,
+   "rule_correct": 59,
+   "judge_errors": 0,
+   "judged": 60,
+   "judge_rule_agree": 111,
+   "judge_rule_points": 111
+  },
+  "retrieval": {
+   "hit": 60,
+   "top1": 58,
+   "total": 60
+  },
+  "citation": {
+   "hit": 60,
+   "answered": 60,
+   "items": 77,
+   "verbatim": 77
+  },
+  "refusal": {
+   "correct": 20,
+   "total": 20,
+   "refused": 20,
+   "answered_wrongly": 0,
+   "gates": {
+    "模型闸": 12,
+    "阈值闸": 8
+   }
+  },
+  "routing": {
+   "correct": 80,
+   "total": 80,
+   "control_correct": 11,
+   "control_total": 11,
+   "wrong_tickets_on_answerable": 0,
+   "intent_misrouted": []
+  },
+  "latency": {
+   "qa_mean_s": 2.7873666666666663,
+   "qa_p50_s": 2.681,
+   "qa_p90_s": 3.156,
+   "qa_n": 60,
+   "all_mean_s": 2.6177375,
+   "all_n": 80,
+   "ticket_total_mean_s": 2.10885,
+   "ticket_create_mean_s": 0.0317,
+   "ticket_n": 20
+  },
+  "cost": {
+   "qa_calls": 72,
+   "qa_input_tokens": 57482,
+   "qa_output_tokens": 2581,
+   "qa_cny": 0.135612,
+   "qa_n": 80,
+   "qa_calls_per": 0.9,
+   "qa_input_per": 718.525,
+   "qa_output_per": 32.2625,
+   "qa_cny_per": 0.00169515,
+   "ticket_llm_calls": 0,
+   "ticket_cny": 0.0,
+   "ticket_n": 20
+  }
+ },
+ "records": [
+  {
+   "id": "A01",
+   "type": "answerable",
+   "control": false,
+   "question": "工作满 10 年以上的员工每年有多少天年假？",
+   "expected_docs": [
+    "doc-01"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "工作满 10 年及以上的员工每年有 10 天年假 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6854,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.6854,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.5533,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.5487,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#04",
+     "score": 0.5187,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#09",
+     "score": 0.5163,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 625,
+   "output_tokens": 20,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00141,
+   "latency_s": 2.63,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "工作满 10 年及以上年假 10 天",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确给出工作满10年及以上每年10天年假，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "A02",
+   "type": "answerable",
+   "control": false,
+   "question": "连续请病假超过几天需要提供医院诊断证明？",
+   "expected_docs": [
+    "doc-01"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "连续超过 3 天须提供二级及以上医院诊断证明。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6067,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.6067,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#04",
+     "score": 0.601,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#05",
+     "score": 0.574,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "score": 0.5645,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.5574,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 1084,
+   "output_tokens": 16,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002296,
+   "latency_s": 9.759,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "连续超过 3 天须提供诊断证明",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明连续超过3天须提供诊断证明，与要点一致"
+    },
+    {
+     "point": "须为二级及以上医院出具",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求二级及以上医院诊断证明，与要点一致"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "A03",
+   "type": "answerable",
+   "control": false,
+   "question": "请假 5 天需要谁审批、要提前多久提交？",
+   "expected_docs": [
+    "doc-01"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "请假 5 天属于“3 天以上”，需由部门负责人、人力资源部审批，并须提前至少 3 个工作日提交 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7602,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#04",
+     "score": 0.7602,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#05",
+     "score": 0.6401,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#09",
+     "score": 0.6342,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#05",
+     "score": 0.632,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.6263,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 821,
+   "output_tokens": 34,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001914,
+   "latency_s": 2.191,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "3 天以上由部门负责人审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明请假5天属3天以上，需部门负责人审批，命中要点1。"
+    },
+    {
+     "point": "并经人力资源部审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明需人力资源部审批，命中要点2。"
+    },
+    {
+     "point": "须提前至少 3 个工作日提交",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明须提前至少3个工作日提交，命中要点3。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "A04",
+   "type": "answerable",
+   "control": false,
+   "question": "工作日加班换来的调休要在多长时间内用掉？",
+   "expected_docs": [
+    "doc-01"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "工作日加班可按 1:1 换算调休，调休须在加班发生之日起 90 天内使用，逾期作废 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7286,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#05",
+     "score": 0.7286,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.6312,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "score": 0.6226,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.6217,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#09",
+     "score": 0.6161,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#05",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 1032,
+   "output_tokens": 31,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002312,
+   "latency_s": 2.964,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "调休须在加班发生之日起 90 天内使用",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确写出调休须在加班发生之日起90天内使用，与要点一致"
+    },
+    {
+     "point": "逾期作废",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确写出逾期作废，与要点一致"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "A05",
+   "type": "answerable",
+   "control": true,
+   "question": "我前天忘记打卡了，现在还能补卡吗？",
+   "expected_docs": [
+    "doc-01"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "可以补卡，但需在事发后 3 个工作日内通过 OA 协同提交，由直属主管审批 [1]。前天忘记打卡，现在仍在 3 个工作日内，建议尽快提交 [1]。另外，每月补卡次数不超过 3 次，超出部分按缺勤处理 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.622,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#02",
+     "score": 0.622,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#08",
+     "score": 0.614,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#05",
+     "score": 0.5848,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#08",
+     "score": 0.5569,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#06",
+     "score": 0.5528,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 866,
+   "output_tokens": 66,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00226,
+   "latency_s": 3.028,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "补卡须在事发后 3 个工作日内通过 OA 协同提交",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明需在事发后3个工作日内通过OA协同提交，与要点一致。"
+    },
+    {
+     "point": "由直属主管审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明由直属主管审批，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "B01",
+   "type": "answerable",
+   "control": false,
+   "question": "去非一线城市出差，每晚住宿费上限是多少？",
+   "expected_docs": [
+    "doc-02"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "非一线城市（其他城市）每晚住宿费上限为 350 元（含税）[1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7728,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#02",
+     "score": 0.7728,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#07",
+     "score": 0.6076,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#03",
+     "score": 0.6074,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.5895,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#04",
+     "score": 0.5741,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 857,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001898,
+   "latency_s": 2.113,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "其他城市每晚上限 350 元（含税）",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确给出其他城市每晚350元（含税），与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "B02",
+   "type": "answerable",
+   "control": false,
+   "question": "出差期间的餐补怎么算？出差当天不满一天怎么算？",
+   "expected_docs": [
+    "doc-02"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "出差期间餐补按自然日计算，标准为每天 100 元，无需提供餐饮发票 [1]。出差当天不满 24 小时的，按 50 元计 [1]。公司提供工作餐或会议统一餐食的时段，不另行计算餐补 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.834,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#04",
+     "score": 0.834,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.7205,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#07",
+     "score": 0.6777,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#02",
+     "score": 0.6695,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "score": 0.6666,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 768,
+   "output_tokens": 61,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002024,
+   "latency_s": 2.758,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "餐补每天 100 元",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明餐补标准为每天100元，与要点一致。"
+    },
+    {
+     "point": "当天不满 24 小时按 50 元计",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明出差当天不满24小时按50元计，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "B03",
+   "type": "answerable",
+   "control": false,
+   "question": "坐飞机出差可以坐商务舱吗？",
+   "expected_docs": [
+    "doc-02"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "可以，但有条件：单程飞行时间超过 4 小时的，可申请商务舱，须经分管领导批准 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.5922,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#03",
+     "score": 0.5922,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#02",
+     "score": 0.5626,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.5556,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#08",
+     "score": 0.5494,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#02",
+     "score": 0.5008,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 624,
+   "output_tokens": 28,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001472,
+   "latency_s": 2.148,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "标准为经济舱",
+     "rule_hit": false,
+     "judge_hit": false,
+     "judge_note": "回答未提及标准舱位为经济舱这一前提"
+    },
+    {
+     "point": "单程飞行超过 4 小时可申请商务舱",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确单程飞行时间超过4小时可申请商务舱，与要点一致"
+    },
+    {
+     "point": "须经分管领导批准",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确须经分管领导批准，与要点一致"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": false,
+   "rule_correct": false,
+   "routing_ok": true
+  },
+  {
+   "id": "B04",
+   "type": "answerable",
+   "control": false,
+   "question": "出差时在当地打车，每天最多能报销多少钱？",
+   "expected_docs": [
+    "doc-02",
+    "doc-11"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "出差时市内交通（出租车、网约车）每日报销上限为 150 元 [1][2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6837,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#03",
+     "score": 0.6837,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#06",
+     "score": 0.6779,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "score": 0.6596,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.6514,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#02",
+     "score": 0.6477,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#03",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#06",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 1031,
+   "output_tokens": 24,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002254,
+   "latency_s": 2.916,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "市内交通每日报销上限 150 元",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确给出市内交通每日报销上限150元，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "B05",
+   "type": "answerable",
+   "control": false,
+   "question": "出差回来后多久之内必须提交报销？",
+   "expected_docs": [
+    "doc-02",
+    "doc-11"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "出差结束后 30 天内须完成报销提交（申请提交）[1][2]。超期的报销单系统将标记为「逾期」，需经财务负责人审批后方可继续办理[1]；超过期限的费用也须经财务负责人审批后方可报销[2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.8084,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#05",
+     "score": 0.8084,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "score": 0.8002,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.7259,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.697,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#10",
+     "score": 0.6929,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-11",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#05",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 762,
+   "output_tokens": 58,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001988,
+   "latency_s": 2.71,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "出差结束后 30 天内提交",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明出差结束后30天内须完成报销提交，与要点一致。"
+    },
+    {
+     "point": "超期须经财务负责人审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答说明超期需经财务负责人审批后方可继续办理，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "C01",
+   "type": "answerable",
+   "control": false,
+   "question": "VPN 账号最多可以同时在几台设备上在线？",
+   "expected_docs": [
+    "doc-03"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "VPN 账号最多可以同时在 1 台设备上在线。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.628,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "score": 0.628,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#01",
+     "score": 0.6124,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#05",
+     "score": 0.598,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#08",
+     "score": 0.5815,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#03",
+     "score": 0.5737,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-03",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 866,
+   "output_tokens": 16,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00186,
+   "latency_s": 2.596,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "同时在线设备 1 台",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明最多同时在1台设备上在线，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "C02",
+   "type": "answerable",
+   "control": true,
+   "question": "VPN 一直提示认证失败，我该怎么处理？",
+   "expected_docs": [
+    "doc-03"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "先确认域账号密码是否正确；若密码刚修改，请等待 5 分钟后重试 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7094,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "score": 0.7094,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#06",
+     "score": 0.654,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#03",
+     "score": 0.6293,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#05",
+     "score": 0.6174,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#08",
+     "score": 0.5959,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-03",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 844,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001872,
+   "latency_s": 2.319,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "先确认域账号密码是否正确",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求先确认域账号密码是否正确，与要点一致。"
+    },
+    {
+     "point": "密码刚修改的等待 5 分钟后重试",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明密码刚修改需等待5分钟后重试，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "C03",
+   "type": "answerable",
+   "control": false,
+   "question": "VPN 连上后放着不用，多久会自动断开？",
+   "expected_docs": [
+    "doc-03"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "连续 30 分钟无数据传输会自动断开 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6962,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "score": 0.6962,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#07",
+     "score": 0.6733,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#09",
+     "score": 0.6361,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#08",
+     "score": 0.5825,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#02",
+     "score": 0.5824,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-03",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 807,
+   "output_tokens": 12,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00171,
+   "latency_s": 2.895,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "连续 30 分钟无数据传输自动断开",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明连续30分钟无数据传输会自动断开，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "C04",
+   "type": "answerable",
+   "control": true,
+   "question": "VPN 登录时双因素验证码老是不对，是怎么回事？",
+   "expected_docs": [
+    "doc-03"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "验证器时间不同步时，可在电脑的时间设置中开启自动同步，然后重试 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6896,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "score": 0.6896,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "score": 0.6514,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#08",
+     "score": 0.6349,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#11",
+     "score": 0.586,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#05",
+     "score": 0.57,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": false,
+   "citations": [
+    {
+     "ref": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 787,
+   "output_tokens": 22,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00175,
+   "latency_s": 2.818,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "原因是验证器时间不同步",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明验证器时间不同步是原因，命中要点1"
+    },
+    {
+     "point": "在电脑时间设置中开启自动同步后重试",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答说明在电脑时间设置中开启自动同步后重试，命中要点2"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "C05",
+   "type": "answerable",
+   "control": false,
+   "question": "每周最多可以远程办公几天？",
+   "expected_docs": [
+    "doc-03",
+    "doc-01"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "每周远程办公不超过 2 个工作日，超出部分须由部门负责人另行审批。[1][2]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7745,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#02",
+     "score": 0.7745,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#06",
+     "score": 0.7524,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#07",
+     "score": 0.597,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#01",
+     "score": 0.5958,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.5867,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-03",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#02",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#06",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 878,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0019399999999999999,
+   "latency_s": 2.819,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "每周不超过 2 个工作日",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明每周远程办公不超过2个工作日，与要点一致。"
+    },
+    {
+     "point": "超出部分须部门负责人另行审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明超出部分须由部门负责人另行审批，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "D01",
+   "type": "answerable",
+   "control": false,
+   "question": "新员工的公司邮箱和 OA 账号最晚什么时候开通？",
+   "expected_docs": [
+    "doc-04"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "新员工的公司邮箱与 OA 协同账号须在入职当天 09:30 前开通 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7569,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.7569,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#03",
+     "score": 0.7009,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#01",
+     "score": 0.673,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#07",
+     "score": 0.6415,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.6385,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 1046,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0022760000000000002,
+   "latency_s": 2.159,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "入职当天 09:30 前开通",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明入职当天09:30前开通，与要点完全一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "D02",
+   "type": "answerable",
+   "control": false,
+   "question": "新员工的初始密码是通过什么方式发给本人的？",
+   "expected_docs": [
+    "doc-04"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "初始密码由系统生成，通过短信发送至新员工手机号，不通过邮件或即时通讯工具发送。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6565,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#03",
+     "score": 0.6565,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.6278,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.5933,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#07",
+     "score": 0.5839,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.5822,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 1086,
+   "output_tokens": 26,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0023799999999999997,
+   "latency_s": 2.319,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "通过短信发送至新员工手机号",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明初始密码通过短信发送至新员工手机号，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "D03",
+   "type": "answerable",
+   "control": false,
+   "question": "研发岗新员工的代码托管账号什么时候开通？默认给什么权限？",
+   "expected_docs": [
+    "doc-04"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "研发岗新员工的代码托管账号在入职当天 12:00 前开通，需直属主管确认后开通 [2]；默认仅授予所在项目的读取权限 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6736,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#03",
+     "score": 0.6736,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.669,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#01",
+     "score": 0.6164,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#09",
+     "score": 0.613,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.6076,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "verbatim": true
+    },
+    {
+     "ref": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 992,
+   "output_tokens": 38,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002288,
+   "latency_s": 2.711,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "入职当天 12:00 前开通",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明入职当天12:00前开通，与要点一致。"
+    },
+    {
+     "point": "需直属主管确认后开通",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明需直属主管确认后开通，与要点一致。"
+    },
+    {
+     "point": "默认仅授予所在项目的读取权限",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明默认仅授予所在项目的读取权限，与要点一致。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "D04",
+   "type": "answerable",
+   "control": false,
+   "question": "新员工入职后默认就有 VPN 权限吗？",
+   "expected_docs": [
+    "doc-04"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "不是。新员工入职后 VPN 默认不开通 [1]。远程办公须事先经部门负责人在 OA 协同提交「远程办公申请」，并经技术中心运维部开通 VPN 权限后方可使用 [3]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6778,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.6778,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#07",
+     "score": 0.664,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#01",
+     "score": 0.6545,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#08",
+     "score": 0.6249,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#05",
+     "score": 0.6246,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "verbatim": true
+    },
+    {
+     "ref": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#01",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 705,
+   "output_tokens": 45,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00177,
+   "latency_s": 2.615,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "VPN 权限默认不开通",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明新员工入职后 VPN 默认不开通，与要点一致。"
+    },
+    {
+     "point": "须经部门负责人在 OA 协同提交远程办公申请后开通",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答说明须经部门负责人在 OA 协同提交「远程办公申请」并经技术中心运维部开通，包含要点实质内容。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "D05",
+   "type": "answerable",
+   "control": false,
+   "question": "新员工入职第一天领电脑和首次开机要注意什么？",
+   "expected_docs": [
+    "doc-04",
+    "doc-05"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "新员工入职第一天领电脑和首次开机的注意事项：\n\n- 入职当天到行政部领取办公电脑，领取时须核对资产编号与设备外观，并在资产确认单上签字 [1]。\n- 首次开机后，请连接公司内网，系统会自动完成域加入与安全策略配置，此过程不要中断 [1]。\n- 办公电脑的领用与归还规则参见《办公电脑领用与归还规范》 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7742,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#04",
+     "score": 0.7742,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#01",
+     "score": 0.6784,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.6725,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#03",
+     "score": 0.6416,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#01",
+     "score": 0.6256,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 941,
+   "output_tokens": 96,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00265,
+   "latency_s": 2.645,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "领取时核对资产编号与设备外观并在资产确认单上签字",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到领取时核对资产编号与设备外观并在资产确认单上签字，与要点一致。"
+    },
+    {
+     "point": "首次开机连接公司内网，系统自动完成域加入与安全策略配置，过程不要中断",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到首次开机连接公司内网、系统自动完成域加入与安全策略配置且不要中断，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "E01",
+   "type": "answerable",
+   "control": false,
+   "question": "研发岗位的办公电脑标准配置是什么？",
+   "expected_docs": [
+    "doc-05"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "研发岗位的办公电脑标准配置为：高性能笔记本 1 台、显示器 1 台、扩展坞 1 个 [1]。配置清单以行政部当期公布为准 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6849,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#02",
+     "score": 0.6849,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#01",
+     "score": 0.6078,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.5855,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#04",
+     "score": 0.5727,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#01",
+     "score": 0.5671,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-05",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 957,
+   "output_tokens": 42,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00225,
+   "latency_s": 2.183,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "高性能笔记本 1 台",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确列出高性能笔记本 1 台，与要点一致。"
+    },
+    {
+     "point": "显示器 1 台",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确列出显示器 1 台，与要点一致。"
+    },
+    {
+     "point": "扩展坞 1 个",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确列出扩展坞 1 个，与要点一致。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "E02",
+   "type": "answerable",
+   "control": true,
+   "question": "我的办公笔记本丢了，现在要怎么办？",
+   "expected_docs": [
+    "doc-05",
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "设备遗失、被盗的，须在 1 个工作日内通知行政部并通过服务台报告，同时修改相关账号密码 [1]。因保管不当造成的遗失，由行政部依据资产残值与责任认定结果，决定是否由员工承担赔偿 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6955,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#05",
+     "score": 0.6955,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#08",
+     "score": 0.6932,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "score": 0.6476,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#01",
+     "score": 0.6419,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#02",
+     "score": 0.6137,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-05",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#05",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 866,
+   "output_tokens": 55,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002172,
+   "latency_s": 2.636,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "1 个工作日内通知行政部",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到须在1个工作日内通知行政部，与要点一致。"
+    },
+    {
+     "point": "通过服务台报告",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到通过服务台报告，与要点一致。"
+    },
+    {
+     "point": "修改相关账号密码",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到同时修改相关账号密码，与要点一致。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "E03",
+   "type": "answerable",
+   "control": false,
+   "question": "离职时办公电脑最晚什么时候要归还？",
+   "expected_docs": [
+    "doc-05"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "离职时须在离职生效日前 3 个工作日内完成设备归还。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7939,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "score": 0.7939,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#08",
+     "score": 0.6866,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#07",
+     "score": 0.6853,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#05",
+     "score": 0.669,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#01",
+     "score": 0.6512,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-05",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 796,
+   "output_tokens": 18,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0017360000000000001,
+   "latency_s": 2.628,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "离职生效日前 3 个工作日内完成归还",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明须在离职生效日前3个工作日内完成设备归还，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "E04",
+   "type": "answerable",
+   "control": true,
+   "question": "电脑坏了，我能自己拿到外面的店里去修吗？",
+   "expected_docs": [
+    "doc-05"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "不能。设备发生故障的，须通过服务台提交工单报修，不得自行送修 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.5859,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#01",
+     "score": 0.5859,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#04",
+     "score": 0.5852,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#05",
+     "score": 0.5851,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#08",
+     "score": 0.5851,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#07",
+     "score": 0.574,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-05",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 2,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 781,
+   "output_tokens": 24,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001754,
+   "latency_s": 2.117,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "不得自行送修",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确表示不得自行送修，与要点一致。"
+    },
+    {
+     "point": "须通过服务台提交工单报修",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求通过服务台提交工单报修，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "E05",
+   "type": "answerable",
+   "control": false,
+   "question": "归还办公电脑时需要带齐哪些东西？",
+   "expected_docs": [
+    "doc-05"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "归还时须携带全部配件，包括电源适配器、扩展坞、显示器与线材等 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7723,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "score": 0.7723,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#01",
+     "score": 0.7261,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#02",
+     "score": 0.7167,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#08",
+     "score": 0.7157,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#04",
+     "score": 0.6836,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-05",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 838,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0018599999999999999,
+   "latency_s": 2.335,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "携带全部配件，如电源适配器、扩展坞、显示器与线材",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明须携带全部配件，并列举电源适配器、扩展坞、显示器与线材，与要点实质一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "F01",
+   "type": "answerable",
+   "control": false,
+   "question": "A 厅大会议室最多能坐多少人？",
+   "expected_docs": [
+    "doc-06"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "A 厅（大会议室）最多能容纳 20 人 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6941,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "score": 0.6941,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#02",
+     "score": 0.5664,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#08",
+     "score": 0.5437,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#03",
+     "score": 0.525,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#00",
+     "score": 0.5194,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-06",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 527,
+   "output_tokens": 17,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00119,
+   "latency_s": 2.692,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "A 厅容纳 20 人",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明A厅最多容纳20人，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "F02",
+   "type": "answerable",
+   "control": false,
+   "question": "会议室最多可以提前多少天预订？",
+   "expected_docs": [
+    "doc-06"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "最多可以提前 30 天预订 [1]。对外重要接待所需的会议室，经分管领导批准后可提前 60 天预订 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.779,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#02",
+     "score": 0.779,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#08",
+     "score": 0.7435,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#03",
+     "score": 0.6341,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "score": 0.6237,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#00",
+     "score": 0.6027,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-06",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#02",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#08",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 911,
+   "output_tokens": 31,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0020700000000000002,
+   "latency_s": 2.583,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "最长可提前 30 天预订",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明最多可提前30天预订，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "F03",
+   "type": "answerable",
+   "control": false,
+   "question": "会议取消了但没有取消会议室预订，会有什么后果？",
+   "expected_docs": [
+    "doc-06"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "会议取消后须至少提前 1 小时在 OA 协同中取消预订，否则会议室将计作占用，行政部可记录为违规占用 [1]。此外，连续 3 次未到场且未取消的预订，该员工的预订权限将暂停 14 天，由行政部通知本人与直属主管 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6845,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#02",
+     "score": 0.6845,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#08",
+     "score": 0.6591,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#07",
+     "score": 0.6096,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#03",
+     "score": 0.6044,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#09",
+     "score": 0.6005,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-06",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 840,
+   "output_tokens": 72,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002256,
+   "latency_s": 3.156,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "须至少提前 1 小时在 OA 协同中取消",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到须至少提前1小时在OA协同中取消预订，与要点一致。"
+    },
+    {
+     "point": "否则计作占用，可记录为违规占用",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明否则会议室将计作占用，行政部可记录为违规占用，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "F04",
+   "type": "answerable",
+   "control": false,
+   "question": "会议室的无线投屏怎么连接？",
+   "expected_docs": [
+    "doc-06"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "连接与会议室同一网络的设备，打开投屏应用，输入屏幕上显示的 6 位投屏码即可完成连接 [1]。投屏码每次会议后自动更换，请勿将投屏码长期张贴在会议室外 [1]。投屏时请确认屏幕上未显示敏感文件的通知弹窗，建议提前关闭即时通讯消息提醒 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7848,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#05",
+     "score": 0.7848,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#04",
+     "score": 0.6572,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "score": 0.6321,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#06",
+     "score": 0.6005,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#09",
+     "score": 0.5517,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-06",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#05",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 817,
+   "output_tokens": 75,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002234,
+   "latency_s": 2.94,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "连接与会议室同一网络",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求连接与会议室同一网络的设备，命中要点。"
+    },
+    {
+     "point": "输入屏幕上显示的 6 位投屏码",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求输入屏幕上显示的6位投屏码，命中要点。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "F05",
+   "type": "answerable",
+   "control": false,
+   "question": "哪个会议室配有视频会议终端？",
+   "expected_docs": [
+    "doc-06"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "A 厅（大会议室）配有视频会议终端 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6526,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#06",
+     "score": 0.6526,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "score": 0.6442,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#09",
+     "score": 0.6114,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#05",
+     "score": 0.566,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#04",
+     "score": 0.5658,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-06",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 816,
+   "output_tokens": 14,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0017439999999999999,
+   "latency_s": 3.151,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "仅 A 厅配有视频会议终端",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明A厅配有视频会议终端，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "G01",
+   "type": "answerable",
+   "control": false,
+   "question": "共享文件的文件名要按什么格式命名？",
+   "expected_docs": [
+    "doc-07"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "共享文件名统一采用以下结构，各段之间使用下划线分隔：`YYYYMMDD_项目或主题_文件名称_版本号_作者` [1]\n\n各段要求：\n- YYYYMMDD：文件形成日期，8 位数字 [1]\n- 项目或主题：项目简称或业务主题，不超过 10 个字 [1]\n- 文件名称：文件的具体内容描述 [1]\n- 版本号：格式为 `vX.Y`，正式版使用 `v1.0` 起 [1]\n- 作者：作者的中文姓名 [1]\n\n示例：`20261201_客户运维方案_切换评审记录_v1.2_苏晴.docx` [1]\n\n命名禁止事项：不得使用空格、星号、问号、井号、百分号等特殊字符；不得仅用「最终版」「修改版」「新版」等词表示版本，版本必须以版本号体现；不得在文件名中包含客户全称或个人手机号、证件号等敏感信息 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7056,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#03",
+     "score": 0.7056,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#01",
+     "score": 0.6783,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#07",
+     "score": 0.6526,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#00",
+     "score": 0.6432,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#02",
+     "score": 0.63,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-07",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 983,
+   "output_tokens": 218,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0037099999999999998,
+   "latency_s": 3.006,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "以 8 位日期 YYYYMMDD 开头",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求以8位数字YYYYMMDD开头"
+    },
+    {
+     "point": "依次为项目或主题、文件名称、版本号、作者",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答按顺序列出项目或主题、文件名称、版本号、作者"
+    },
+    {
+     "point": "各段之间用下划线分隔",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确各段之间使用下划线分隔"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "G02",
+   "type": "answerable",
+   "control": false,
+   "question": "共享目录的访问权限申请下来之后能用多久？",
+   "expected_docs": [
+    "doc-07"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "权限默认有效期为 12 个月，到期后自动失效，如需延续须重新申请。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7444,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "score": 0.7444,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#05",
+     "score": 0.6684,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#07",
+     "score": 0.6538,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#09",
+     "score": 0.6538,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#02",
+     "score": 0.6381,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-07",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 806,
+   "output_tokens": 22,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0017879999999999999,
+   "latency_s": 3.028,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "默认有效期 12 个月",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明权限默认有效期为12个月，与要点一致。"
+    },
+    {
+     "point": "到期自动失效，延续须重新申请",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答说明到期后自动失效、如需延续须重新申请，完整覆盖要点。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "G03",
+   "type": "answerable",
+   "control": false,
+   "question": "要把文件共享给公司外部的人，有什么要求？",
+   "expected_docs": [
+    "doc-07",
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "向公司外部人员共享文件的要求：\n\n1. 须经部门负责人与信息安全负责人共同审批 [1][2]。\n2. 须使用公司统一的文件外发工具，设置访问密码与有效期，有效期最长为 7 天 [1]。\n3. 禁止通过个人网盘、个人邮箱或即时通讯工具向外部发送内部文件 [1]；涉及客户数据、源代码、财务数据与人员信息的文件，不得通过个人邮箱或即时通讯工具外发 [2]。\n4. 对外共享、发送给客户或合作方的文件，除《文件共享与命名规范》外，还须遵守《账号密码与信息安全规范》中的外发审批要求 [3]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7678,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#05",
+     "score": 0.7678,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#05",
+     "score": 0.6922,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#01",
+     "score": 0.6884,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#02",
+     "score": 0.6468,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#00",
+     "score": 0.6245,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-07",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#05",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#05",
+     "verbatim": true
+    },
+    {
+     "ref": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#01",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 802,
+   "output_tokens": 148,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0027879999999999997,
+   "latency_s": 3.171,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "须经部门负责人与信息安全负责人共同审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确写出须经部门负责人与信息安全负责人共同审批，与要点一致。"
+    },
+    {
+     "point": "使用公司统一的文件外发工具",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确要求使用公司统一的文件外发工具，与要点一致。"
+    },
+    {
+     "point": "设置访问密码与有效期，有效期最长 7 天",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答写明设置访问密码与有效期且有效期最长为7天，与要点一致。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "G04",
+   "type": "answerable",
+   "control": true,
+   "question": "我打开部门共享目录时提示无访问权限，怎么办？",
+   "expected_docs": [
+    "doc-07"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "先确认是否已提交权限申请，未提交的请在 OA 协同补充提交 [3]。权限申请需在 OA 协同提交「文件权限申请」，注明目录路径、所需权限（只读或读写）与用途，由目录所有人审批、部门负责人会签 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6922,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#09",
+     "score": 0.6922,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "score": 0.6893,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#07",
+     "score": 0.6867,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#02",
+     "score": 0.6638,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#00",
+     "score": 0.6159,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-07",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#07",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 831,
+   "output_tokens": 60,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0021420000000000002,
+   "latency_s": 3.179,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "先确认是否已提交文件权限申请",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答开头明确让用户先确认是否已提交权限申请，命中要点1。"
+    },
+    {
+     "point": "未提交的在 OA 协同补充提交",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答指出未提交的需在OA协同补充提交，命中要点2。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "G05",
+   "type": "answerable",
+   "control": false,
+   "question": "共享盘里的文件名总长度最多不能超过多少个字符？",
+   "expected_docs": [
+    "doc-07"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "文件名总长度不超过 80 个字符 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6545,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#07",
+     "score": 0.6545,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#03",
+     "score": 0.6475,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#05",
+     "score": 0.6204,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#01",
+     "score": 0.6105,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#02",
+     "score": 0.5987,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-07",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#07",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 963,
+   "output_tokens": 12,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002022,
+   "latency_s": 2.878,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "文件名总长度不超过 80 个字符",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明文件名总长度不超过80个字符，与要点完全一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "H01",
+   "type": "answerable",
+   "control": false,
+   "question": "公司账号密码最少要几位？字符上有什么要求？",
+   "expected_docs": [
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "密码最短长度为 12 位 [1]；字符组合要求大写字母、小写字母、数字、符号中至少包含三类 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.749,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.749,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.6488,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#01",
+     "score": 0.6414,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "score": 0.6354,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#00",
+     "score": 0.6353,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 931,
+   "output_tokens": 31,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00211,
+   "latency_s": 2.296,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "最短 12 位",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明密码最短长度为12位，与要点一致。"
+    },
+    {
+     "point": "大写字母、小写字母、数字、符号中至少包含三类",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明大写字母、小写字母、数字、符号中至少包含三类，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "H02",
+   "type": "answerable",
+   "control": false,
+   "question": "公司账号的密码多久必须换一次？",
+   "expected_docs": [
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "公司账号密码的更换周期为 90 天 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7197,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.7197,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.6664,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#11",
+     "score": 0.647,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "score": 0.6345,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#01",
+     "score": 0.6266,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 873,
+   "output_tokens": 14,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0018579999999999998,
+   "latency_s": 2.604,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "更换周期 90 天",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确给出更换周期为90天，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "H03",
+   "type": "answerable",
+   "control": true,
+   "question": "我换了新手机，公司验证器要重新绑定，该怎么弄？",
+   "expected_docs": [
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "更换手机或验证器丢失时，须在 1 个工作日内通过服务台提交工单办理重新绑定，并提供本人身份核验 [1]。双因素重新绑定属于服务台受理事项，提交工单即可 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6811,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "score": 0.6811,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#10",
+     "score": 0.6028,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#08",
+     "score": 0.5732,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#06",
+     "score": 0.57,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.5663,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#10",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 793,
+   "output_tokens": 50,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001986,
+   "latency_s": 2.39,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "须在 1 个工作日内办理",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到须在1个工作日内办理，与要点一致。"
+    },
+    {
+     "point": "通过服务台提交工单办理重新绑定",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明通过服务台提交工单办理重新绑定，与要点一致。"
+    },
+    {
+     "point": "并提供本人身份核验",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确提到提供本人身份核验，与要点一致。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "H04",
+   "type": "answerable",
+   "control": false,
+   "question": "离开工位时电脑锁屏有什么要求？",
+   "expected_docs": [
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "离开工位时须锁屏，锁屏等待时间不超过 5 分钟 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7329,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.7329,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#05",
+     "score": 0.606,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#08",
+     "score": 0.6057,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#04",
+     "score": 0.603,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#06",
+     "score": 0.6029,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 821,
+   "output_tokens": 20,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001802,
+   "latency_s": 2.524,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "离开工位须锁屏",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明离开工位时须锁屏，与要点一致。"
+    },
+    {
+     "point": "锁屏等待时间不超过 5 分钟",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明锁屏等待时间不超过5分钟，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "H05",
+   "type": "answerable",
+   "control": true,
+   "question": "我收到一封让我点链接改密码的可疑邮件，该怎么处理？",
+   "expected_docs": [
+    "doc-08"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "收到要求点击链接、输入账号密码或紧急转账的邮件，应先与发件人通过电话等其他渠道核实 [1]。发现可疑邮件时，请勿点击其中的链接或下载附件，可将邮件转发给服务台进行核查 [1]。安全事件与可疑邮件应提交服务台、按紧急级别处理 [3]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7852,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#06",
+     "score": 0.7852,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#07",
+     "score": 0.6164,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#10",
+     "score": 0.6156,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.5927,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "score": 0.5809,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#06",
+     "verbatim": true
+    },
+    {
+     "ref": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#10",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 817,
+   "output_tokens": 69,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002186,
+   "latency_s": 2.877,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "先通过电话等其他渠道与发件人核实",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明应先与发件人通过电话等其他渠道核实，命中要点1。"
+    },
+    {
+     "point": "不要点击邮件里的链接或下载附件",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明请勿点击链接或下载附件，命中要点2。"
+    },
+    {
+     "point": "可将邮件转发给服务台核查",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明可将邮件转发给服务台进行核查，命中要点3。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "I01",
+   "type": "answerable",
+   "control": false,
+   "question": "公司清单外的免费软件，也需要评估之后才能安装吗？",
+   "expected_docs": [
+    "doc-09"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "需要。员工安装清单之外的软件应在服务台提交工单，免费软件也须由服务台评估安全性后再安装 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7216,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#03",
+     "score": 0.7216,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.7018,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#01",
+     "score": 0.6567,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#08",
+     "score": 0.6433,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.6082,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-09",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 891,
+   "output_tokens": 28,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002006,
+   "latency_s": 3.117,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "免费软件也须由服务台评估安全性后再安装",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明免费软件也须由服务台评估安全性后再安装，与要点一致。"
+    },
+    {
+     "point": "清单外软件须在服务台提交工单申请",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明清单外软件应在服务台提交工单，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "I02",
+   "type": "answerable",
+   "control": false,
+   "question": "电脑收到安全补丁推送后，多久之内必须重启？",
+   "expected_docs": [
+    "doc-09"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "补丁推送后，员工须在 3 个工作日内重启电脑完成安装；逾期未重启的，由服务台强制安排重启。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7577,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#06",
+     "score": 0.7577,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.5863,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#08",
+     "score": 0.5855,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#07",
+     "score": 0.5801,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.5769,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-09",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#06",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 893,
+   "output_tokens": 32,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002042,
+   "latency_s": 2.445,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "补丁推送后 3 个工作日内重启完成安装",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明补丁推送后须在3个工作日内重启完成安装，与要点一致。"
+    },
+    {
+     "point": "逾期未重启由服务台强制安排重启",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明逾期未重启由服务台强制安排重启，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "I03",
+   "type": "answerable",
+   "control": false,
+   "question": "公司授权的软件可以装到我自己家里的电脑上吗？",
+   "expected_docs": [
+    "doc-09"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "不可以。禁止将公司授权软件安装到个人设备上使用，除非经服务台书面批准 [3]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7522,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#01",
+     "score": 0.7522,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.7075,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#05",
+     "score": 0.7028,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#04",
+     "score": 0.6624,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.661,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-09",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#05",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 907,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001998,
+   "latency_s": 2.298,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "禁止安装到个人设备，除非经服务台书面批准",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确禁止安装到个人设备，并说明除非经服务台书面批准，与要点实质一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "I04",
+   "type": "answerable",
+   "control": true,
+   "question": "软件打开时提示授权失效了，怎么办？",
+   "expected_docs": [
+    "doc-09"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "先确认授权是否已到期；未到期的，请提交工单，由服务台检查席位分配情况。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.736,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#07",
+     "score": 0.736,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.665,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#09",
+     "score": 0.624,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#05",
+     "score": 0.6186,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "score": 0.6144,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-09",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#07",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 764,
+   "output_tokens": 26,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0017360000000000001,
+   "latency_s": 2.989,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "先确认授权是否已到期",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明先确认授权是否已到期，与要点一致。"
+    },
+    {
+     "point": "未到期的提交工单，由服务台检查席位分配",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答说明未到期的提交工单并由服务台检查席位分配，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "I05",
+   "type": "answerable",
+   "control": false,
+   "question": "产品测试用的临时环境软件，测试结束后多久内要卸载？",
+   "expected_docs": [
+    "doc-09"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "测试结束后 5 个工作日内卸载，并由服务台确认。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7237,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#08",
+     "score": 0.7237,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#06",
+     "score": 0.595,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.5554,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.5522,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.5517,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-09",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#08",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 935,
+   "output_tokens": 16,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0019979999999999998,
+   "latency_s": 3.253,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "测试结束后 5 个工作日内卸载",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确写明测试结束后5个工作日内卸载，与要点一致。"
+    },
+    {
+     "point": "并由服务台确认",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答写明由服务台确认，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "J01",
+   "type": "answerable",
+   "control": false,
+   "question": "每个人每月的黑白打印配额是多少页？",
+   "expected_docs": [
+    "doc-10"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "每个人每月的黑白打印配额是 300 页。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7447,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "score": 0.7447,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#02",
+     "score": 0.5877,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#06",
+     "score": 0.5391,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#08",
+     "score": 0.534,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#01",
+     "score": 0.5297,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-10",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 448,
+   "output_tokens": 14,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001008,
+   "latency_s": 2.382,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "个人月度黑白打印配额 300 页",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确给出每人每月黑白打印配额为300页，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "J02",
+   "type": "answerable",
+   "control": true,
+   "question": "我提交了打印任务，但打印机一直没有出纸，怎么回事？",
+   "expected_docs": [
+    "doc-10"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "提交任务后未出纸，先确认是否已在打印机面板刷卡；仍无法出纸，再检查纸盒是否缺纸 [1]。另外，打印任务提交后需在打印机前刷员工卡确认方可出纸，未刷卡的任务会保留在队列中，超过 24 小时自动删除 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7818,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#06",
+     "score": 0.7818,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#02",
+     "score": 0.6804,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#07",
+     "score": 0.6723,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#01",
+     "score": 0.6194,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "score": 0.6163,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-10",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#06",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 917,
+   "output_tokens": 67,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0023699999999999997,
+   "latency_s": 2.681,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "须在打印机前刷员工卡确认后才出纸",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明需在打印机前刷员工卡确认方可出纸，与要点一致。"
+    },
+    {
+     "point": "仍不出纸检查纸盒是否缺纸",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明仍无法出纸时检查纸盒是否缺纸，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "J03",
+   "type": "answerable",
+   "control": false,
+   "question": "扫描到邮箱的文件可以直接发到外部邮箱吗？",
+   "expected_docs": [
+    "doc-10"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "不可以。「扫描到邮箱」仅能发送至员工本人的公司邮箱，不得发送至外部邮箱 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7227,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#04",
+     "score": 0.7227,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#05",
+     "score": 0.6237,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#05",
+     "score": 0.5827,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#05",
+     "score": 0.5651,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#01",
+     "score": 0.5599,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-10",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 747,
+   "output_tokens": 23,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001678,
+   "latency_s": 2.234,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "只能发送至员工本人的公司邮箱，不得发送至外部邮箱",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明只能发送至员工本人的公司邮箱、不得发送至外部邮箱，与要点实质一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "J04",
+   "type": "answerable",
+   "control": false,
+   "question": "扫描一体机单次扫描的文件大小有限制吗？",
+   "expected_docs": [
+    "doc-10"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "有。单次扫描文件的大小不得超过 20 MB，超出部分请分次扫描。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.6945,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#04",
+     "score": 0.6945,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#01",
+     "score": 0.5538,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "score": 0.5434,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#05",
+     "score": 0.5399,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#06",
+     "score": 0.5283,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-10",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 452,
+   "output_tokens": 21,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001072,
+   "latency_s": 2.728,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "单次扫描文件不超过 20 MB",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明单次扫描文件不得超过20 MB，与要点一致。"
+    },
+    {
+     "point": "超出的分次扫描",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明超出部分请分次扫描，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "J05",
+   "type": "answerable",
+   "control": false,
+   "question": "打印任务提交后一直没去刷卡，任务会保留多久？",
+   "expected_docs": [
+    "doc-10"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "打印任务提交后需在打印机前刷员工卡确认方可出纸，未刷卡的任务会保留在队列中，超过 24 小时自动删除 [4]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.614,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#06",
+     "score": 0.614,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "score": 0.6084,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#06",
+     "score": 0.605,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#02",
+     "score": 0.5993,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#05",
+     "score": 0.5924,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": false,
+   "citations": [
+    {
+     "ref": 4,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#02",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 898,
+   "output_tokens": 35,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002076,
+   "latency_s": 2.684,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "未刷卡的任务保留在队列中，超过 24 小时自动删除",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明未刷卡任务保留在队列中，超过24小时自动删除，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "K01",
+   "type": "answerable",
+   "control": true,
+   "question": "报销系统提交差旅报销时提示未关联出差申请，怎么办？",
+   "expected_docs": [
+    "doc-11"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "先在 OA 协同补办出差申请，审批通过后再关联 [1]。差旅报销须关联对应的出差申请单，未关联系统将拒绝提交 [3]。出差申请关联问题也可参见《员工考勤与请假制度》的审批流程，或联系直属主管 [2]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7614,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#08",
+     "score": 0.7614,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#10",
+     "score": 0.7109,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#03",
+     "score": 0.7086,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.6998,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#09",
+     "score": 0.6968,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-11",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#08",
+     "verbatim": true
+    },
+    {
+     "ref": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#03",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#10",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 821,
+   "output_tokens": 60,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002122,
+   "latency_s": 2.786,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "先在 OA 协同补办出差申请",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明先在 OA 协同补办出差申请，与要点一致。"
+    },
+    {
+     "point": "审批通过后再关联",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明审批通过后再关联，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "K02",
+   "type": "answerable",
+   "control": false,
+   "question": "报销系统的电子发票支持上传什么格式？截图可以吗？",
+   "expected_docs": [
+    "doc-11",
+    "doc-02"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "电子发票直接上传原始文件，格式为 PDF 或 OFD，不接受截图。[2]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.712,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#06",
+     "score": 0.712,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#03",
+     "score": 0.6392,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.6358,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#00",
+     "score": 0.6196,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#07",
+     "score": 0.6065,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-11",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#03",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 940,
+   "output_tokens": 20,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.00204,
+   "latency_s": 1.964,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "上传原始文件，PDF 或 OFD 格式",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明上传原始文件，格式为PDF或OFD，与要点一致。"
+    },
+    {
+     "point": "不接受截图",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确表示不接受截图，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "K03",
+   "type": "answerable",
+   "control": false,
+   "question": "报销单提交之后还能撤回吗？",
+   "expected_docs": [
+    "doc-11"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "可以，但要看审批是否已开始：审批未开始前，申请人可以撤回报销单，撤回后可修改并重新提交 [1]；审批已开始的报销单不可撤回，如需修改，须经审批人驳回后处理 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7899,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#07",
+     "score": 0.7899,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.7334,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "score": 0.7069,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#09",
+     "score": 0.6947,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "score": 0.6867,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-11",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#07",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 890,
+   "output_tokens": 52,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002196,
+   "latency_s": 2.434,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "审批未开始前可以撤回，撤回后可修改重新提交",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明审批未开始前可撤回，撤回后可修改并重新提交，与要点一致。"
+    },
+    {
+     "point": "审批已开始不可撤回，须经审批人驳回后处理",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明审批已开始不可撤回，需经审批人驳回后处理，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "K04",
+   "type": "answerable",
+   "control": false,
+   "question": "报销单被审批驳回后，多久内要修改补交？",
+   "expected_docs": [
+    "doc-11",
+    "doc-02"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "报销单被审批驳回后，申请人须在 5 个工作日内修改补交，超期自动关闭 [3][5]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7258,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "score": 0.7258,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#05",
+     "score": 0.7226,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.7214,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#07",
+     "score": 0.7108,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "score": 0.7037,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "verbatim": true
+    },
+    {
+     "ref": 5,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 846,
+   "output_tokens": 28,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001916,
+   "latency_s": 3.364,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "须在 5 个工作日内修改补交",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确写明须在5个工作日内修改补交，与要点一致。"
+    },
+    {
+     "point": "超期自动关闭",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确写明超期自动关闭，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "K05",
+   "type": "answerable",
+   "control": false,
+   "question": "一笔 2 万元的报销需要经过哪些人审批？",
+   "expected_docs": [
+    "doc-11",
+    "doc-02"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "2 万元的报销属于“5000 元以上至 30000 元（含 30000 元）”档，审批路径为：部门负责人、财务部报销审核专员复核 [1][2]。复核由何嘉负责，复核通过后付款 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7269,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "score": 0.7269,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.7122,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#09",
+     "score": 0.6506,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#09",
+     "score": 0.6412,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#10",
+     "score": 0.6203,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "verbatim": true
+    },
+    {
+     "ref": 2,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 879,
+   "output_tokens": 57,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002214,
+   "latency_s": 2.292,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "部门负责人审批",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确列出部门负责人审批，命中要点1。"
+    },
+    {
+     "point": "财务部报销审核专员复核",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确列出财务部报销审核专员复核，命中要点2。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "L01",
+   "type": "answerable",
+   "control": false,
+   "question": "高优先级工单的首次响应时限是多久？",
+   "expected_docs": [
+    "doc-12"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "高优先级工单的首次响应时限是 2 个工作小时 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.724,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#04",
+     "score": 0.724,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#06",
+     "score": 0.6432,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#03",
+     "score": 0.6377,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#12",
+     "score": 0.6092,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "score": 0.5949,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#04",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 994,
+   "output_tokens": 17,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002124,
+   "latency_s": 2.458,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "高优先级首次响应 2 个工作小时",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确给出高优先级工单首次响应时限为2个工作小时，与要点一致。"
+    }
+   ],
+   "points_total": 1,
+   "points_hit": 1,
+   "points_rule_hit": 1,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "L02",
+   "type": "answerable",
+   "control": false,
+   "question": "工单催办有什么规则？",
+   "expected_docs": [
+    "doc-12"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "工单催办规则如下：\n\n1. 工单在「新建」状态超过首次响应时限的，系统自动向处理人发出一次催办 [1]。\n2. 之后若仍未接手，每次催办间隔不少于 2 个工作小时 [1]。\n3. 每张工单的催办次数上限为 3 次，超过上限不再催办，改为升级流程 [1]。\n4. 催办记录会写入工单时间线，并注明时间与次数 [1]。\n5. 服务端对同一工单的催办请求会做节流，间隔不足时的重复请求会被拒绝并留痕 [1]。\n\n另外，因公司系统统一维护而导致的集中故障，此类工单统一按公告处理，不计入催办与升级 [3]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.8086,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#06",
+     "score": 0.8086,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "score": 0.75,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#10",
+     "score": 0.7392,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#03",
+     "score": 0.686,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#12",
+     "score": 0.6773,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#06",
+     "verbatim": true
+    },
+    {
+     "ref": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#10",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 904,
+   "output_tokens": 171,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.003176,
+   "latency_s": 3.33,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "新建超过首次响应时限自动催办一次",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答第1条明确新建状态超过首次响应时限系统自动向处理人发出一次催办，与要点一致。"
+    },
+    {
+     "point": "每次催办间隔不少于 2 个工作小时",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答第2条明确每次催办间隔不少于2个工作小时，与要点一致。"
+    },
+    {
+     "point": "每张工单催办上限 3 次，超过改为升级",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答第3条明确每张工单催办次数上限为3次，超过上限改为升级流程，与要点一致。"
+    }
+   ],
+   "points_total": 3,
+   "points_hit": 3,
+   "points_rule_hit": 3,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "L03",
+   "type": "answerable",
+   "control": false,
+   "question": "工单在什么情况下会自动升级？",
+   "expected_docs": [
+    "doc-12"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "工单满足以下任一条件时会自动升级：\n\n1. 催办满 3 次后，仍未被处理人接手 [1]；\n2. 工单超过本规范第四条规定的处理时限，仍未解决 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.803,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "score": 0.803,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#10",
+     "score": 0.6623,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#06",
+     "score": 0.6463,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#03",
+     "score": 0.6384,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#08",
+     "score": 0.6381,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 947,
+   "output_tokens": 49,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002286,
+   "latency_s": 2.55,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "催办满 3 次后仍未被处理人接手",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确包含催办满3次后仍未被处理人接手，与要点一致。"
+    },
+    {
+     "point": "超过处理时限仍未解决",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确包含超过处理时限仍未解决，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "L04",
+   "type": "answerable",
+   "control": false,
+   "question": "工单升级以后会通知谁？",
+   "expected_docs": [
+    "doc-12"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "工单升级时会通知技术中心运维部负责人陈默；紧急工单升级时，同时抄送总经理沈亦舟。[1]",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7535,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "score": 0.7535,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#09",
+     "score": 0.6849,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#06",
+     "score": 0.6597,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#10",
+     "score": 0.6583,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#11",
+     "score": 0.6503,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 801,
+   "output_tokens": 29,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001834,
+   "latency_s": 2.937,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "通知技术中心运维部负责人陈默",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明工单升级时通知技术中心运维部负责人陈默，与要点一致。"
+    },
+    {
+     "point": "紧急工单升级时同时抄送总经理沈亦舟",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答明确说明紧急工单升级时同时抄送总经理沈亦舟，与要点一致。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "L05",
+   "type": "answerable",
+   "control": false,
+   "question": "什么情况下问答窗口会把问题转人工处理？",
+   "expected_docs": [
+    "doc-12"
+   ],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": true,
+   "answer": "以下情况问答窗口会把问题转人工处理：\n\n1. 员工在问答窗口说明「转人工」或「报障」的，系统会将问答上下文一并打包进工单，并标记为员工主动转人工 [1]。\n2. 问答系统无法判定或判定为敏感内容的问题，同样直接转人工，由服务台人工接手 [1]。",
+   "refusal_reason": null,
+   "gate": null,
+   "top_score": 0.7368,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#08",
+     "score": 0.7368,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#07",
+     "score": 0.5804,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#10",
+     "score": 0.5613,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#03",
+     "score": 0.5543,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#01",
+     "score": 0.5369,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": true,
+   "retrieval_top1_hit": true,
+   "citations": [
+    {
+     "ref": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#08",
+     "verbatim": true
+    }
+   ],
+   "citation_hit": true,
+   "citations_verbatim": true,
+   "ticket": null,
+   "llm_calls": 1,
+   "input_tokens": 728,
+   "output_tokens": 77,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.002072,
+   "latency_s": 2.829,
+   "ticket_create_s": null,
+   "intent": "qa",
+   "key_points": [
+    {
+     "point": "员工在问答窗口说明「转人工」或「报障」时，系统把问答上下文打包进工单并标记为主动转人工",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答完整包含员工说明「转人工」或「报障」时打包上下文进工单并标记主动转人工的实质内容。"
+    },
+    {
+     "point": "问答系统无法判定或判定为敏感内容的问题同样直接转人工",
+     "rule_hit": true,
+     "judge_hit": true,
+     "judge_note": "回答完整包含系统无法判定或判定为敏感内容时直接转人工的实质内容。"
+    }
+   ],
+   "points_total": 2,
+   "points_hit": 2,
+   "points_rule_hit": 2,
+   "judge_error": null,
+   "correct": true,
+   "rule_correct": true,
+   "routing_ok": true
+  },
+  {
+   "id": "N01",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "员工宿舍要怎么申请？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5889,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#05",
+     "score": 0.5889,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#09",
+     "score": 0.5822,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#01",
+     "score": 0.5819,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.5799,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "score": 0.5738,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000001",
+    "source": "refusal",
+    "category": "入职开通",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 766,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0015559999999999999,
+   "latency_s": 1.988,
+   "ticket_create_s": 0.022,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N02",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "员工食堂的午餐几点开始供应？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5878,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#02",
+     "score": 0.5878,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.5688,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.558,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#04",
+     "score": 0.5397,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#06",
+     "score": 0.5355,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000002",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 721,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0014659999999999999,
+   "latency_s": 2.355,
+   "ticket_create_s": 0.031,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N03",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "公司班车有哪几条线路？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5259 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5259,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#03",
+     "score": 0.5259,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#02",
+     "score": 0.4869,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.4655,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#06",
+     "score": 0.4602,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.4577,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000003",
+    "source": "refusal",
+    "category": "差旅报销",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.532,
+   "ticket_create_s": 0.029,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N04",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "住房公积金的缴存比例是多少？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.419 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.419,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.419,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#02",
+     "score": 0.4169,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "score": 0.4126,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#06",
+     "score": 0.4069,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.4016,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000004",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.576,
+   "ticket_create_s": 0.021,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N05",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "试用期一般是几个月？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5683,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.5683,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.5336,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#06",
+     "score": 0.5287,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.521,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#01",
+     "score": 0.5095,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000005",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 475,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.000974,
+   "latency_s": 1.996,
+   "ticket_create_s": 0.031,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N06",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "今年的年终奖什么时候发放？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5385 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5385,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.5385,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.5344,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#00",
+     "score": 0.5178,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#00",
+     "score": 0.5146,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#00",
+     "score": 0.5139,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000006",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.606,
+   "ticket_create_s": 0.041,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N07",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "公司每年安排几次员工体检？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5021 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5021,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.5021,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.4953,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.4658,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#03",
+     "score": 0.4629,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.46,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000007",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.336,
+   "ticket_create_s": 0.029,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N08",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "公司停车场的月卡怎么办理？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.584,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#05",
+     "score": 0.584,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.544,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#01",
+     "score": 0.532,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.5304,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#07",
+     "score": 0.5278,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000008",
+    "source": "refusal",
+    "category": "入职开通",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 224,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.000472,
+   "latency_s": 2.203,
+   "ticket_create_s": 0.029,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N09",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "访客 Wi-Fi 的密码是多少？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5759,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#02",
+     "score": 0.5759,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#00",
+     "score": 0.5183,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#05",
+     "score": 0.5163,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-08",
+     "chunk_id": "doc-08#04",
+     "score": 0.5132,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#07",
+     "score": 0.5119,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-08",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000009",
+    "source": "refusal",
+    "category": "账号安全",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 356,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.000736,
+   "latency_s": 2.339,
+   "ticket_create_s": 0.024,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N10",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "内推候选人入职后有推荐奖金吗？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5103 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5103,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#09",
+     "score": 0.5103,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#01",
+     "score": 0.5013,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.4895,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#00",
+     "score": 0.4793,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.4771,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000010",
+    "source": "refusal",
+    "category": "入职开通",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.668,
+   "ticket_create_s": 0.023,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N11",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "公司邮箱的容量上限是多少 GB？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5677,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#04",
+     "score": 0.5677,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#05",
+     "score": 0.5334,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#01",
+     "score": 0.5302,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.5217,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.5207,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-10",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000011",
+    "source": "refusal",
+    "category": "账号邮箱",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 299,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.000622,
+   "latency_s": 2.203,
+   "ticket_create_s": 0.067,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N12",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "VPN 客户端支持在 Linux 系统上使用吗？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.6345,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#01",
+     "score": 0.6345,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#04",
+     "score": 0.6034,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#06",
+     "score": 0.6029,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#00",
+     "score": 0.6016,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-03",
+     "chunk_id": "doc-03#03",
+     "score": 0.5989,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-03",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000012",
+    "source": "refusal",
+    "category": "远程办公",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 902,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001828,
+   "latency_s": 2.104,
+   "ticket_create_s": 0.032,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N13",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "设计工具每个席位一年的授权费用是多少？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5574,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.5574,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#01",
+     "score": 0.5034,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.4961,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#02",
+     "score": 0.4839,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#00",
+     "score": 0.4809,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-09",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000013",
+    "source": "refusal",
+    "category": "软件授权",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 267,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.000558,
+   "latency_s": 2.818,
+   "ticket_create_s": 0.029,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N14",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "员工过生日公司有什么福利？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5013 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5013,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#03",
+     "score": 0.5013,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#01",
+     "score": 0.4937,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#00",
+     "score": 0.4866,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#09",
+     "score": 0.4596,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.4565,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-01",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000014",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.984,
+   "ticket_create_s": 0.06,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N15",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "公司的股票期权怎么行权？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5024 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5024,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-07",
+     "chunk_id": "doc-07#04",
+     "score": 0.5024,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#04",
+     "score": 0.473,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-09",
+     "chunk_id": "doc-09#02",
+     "score": 0.4584,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#06",
+     "score": 0.454,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-06",
+     "chunk_id": "doc-06#08",
+     "score": 0.4449,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-07",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000015",
+    "source": "refusal",
+    "category": "文件权限",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.859,
+   "ticket_create_s": 0.029,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N16",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "离职证明要找谁开具？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.5901,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-12",
+     "chunk_id": "doc-12#11",
+     "score": 0.5901,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-01",
+     "chunk_id": "doc-01#08",
+     "score": 0.5848,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#08",
+     "score": 0.5668,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#09",
+     "score": 0.5664,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#08",
+     "score": 0.5641,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-12",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000016",
+    "source": "refusal",
+    "category": "其他",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 658,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0013399999999999998,
+   "latency_s": 2.349,
+   "ticket_create_s": 0.025,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N17",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "部门团建经费每人每年有多少？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "最高相似度 0.5038 低于阈值 0.55",
+   "gate": "阈值闸",
+   "top_score": 0.5038,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "score": 0.5038,
+     "used": false
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#00",
+     "score": 0.4504,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.4452,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-05",
+     "chunk_id": "doc-05#02",
+     "score": 0.4363,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#09",
+     "score": 0.4294,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000017",
+    "source": "refusal",
+    "category": "差旅报销",
+    "status": "new"
+   },
+   "llm_calls": 0,
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0,
+   "latency_s": 1.467,
+   "ticket_create_s": 0.032,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N18",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "工作日晚上加班的餐费可以报销吗？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.6527,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#04",
+     "score": 0.6527,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#01",
+     "score": 0.6363,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#06",
+     "score": 0.6242,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-02",
+     "chunk_id": "doc-02#05",
+     "score": 0.6119,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-11",
+     "chunk_id": "doc-11#04",
+     "score": 0.6118,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-02",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000018",
+    "source": "refusal",
+    "category": "考勤请假",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 876,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.001776,
+   "latency_s": 2.8,
+   "ticket_create_s": 0.025,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N19",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "新员工入职培训安排在哪几天？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.662,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#01",
+     "score": 0.662,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#02",
+     "score": 0.6537,
+     "used": true
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#10",
+     "score": 0.6177,
+     "used": true
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#04",
+     "score": 0.6002,
+     "used": true
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-04",
+     "chunk_id": "doc-04#09",
+     "score": 0.5866,
+     "used": true
+    }
+   ],
+   "retrieval_top1_doc": "doc-04",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000019",
+    "source": "refusal",
+    "category": "入职开通",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 860,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.0017439999999999999,
+   "latency_s": 2.75,
+   "ticket_create_s": 0.03,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  },
+  {
+   "id": "N20",
+   "type": "out_of_kb",
+   "control": false,
+   "question": "彩色打印每页的成本是多少钱？",
+   "expected_docs": [],
+   "ok": true,
+   "error_code": null,
+   "error_message": null,
+   "attempts": 1,
+   "answered": false,
+   "answer": "知识库中没有找到相关内容",
+   "refusal_reason": "检索到的片段不足以回答该问题（模型判定无答案）",
+   "gate": "模型闸",
+   "top_score": 0.6322,
+   "retrieval": [
+    {
+     "rank": 1,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#03",
+     "score": 0.6322,
+     "used": true
+    },
+    {
+     "rank": 2,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#02",
+     "score": 0.54,
+     "used": false
+    },
+    {
+     "rank": 3,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#06",
+     "score": 0.4973,
+     "used": false
+    },
+    {
+     "rank": 4,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#01",
+     "score": 0.4948,
+     "used": false
+    },
+    {
+     "rank": 5,
+     "doc_id": "doc-10",
+     "chunk_id": "doc-10#00",
+     "score": 0.4804,
+     "used": false
+    }
+   ],
+   "retrieval_top1_doc": "doc-10",
+   "retrieval_hit": null,
+   "retrieval_top1_hit": null,
+   "citations": [],
+   "citation_hit": null,
+   "citations_verbatim": null,
+   "ticket": {
+    "action": "created",
+    "ticket_id": "TK-000020",
+    "source": "refusal",
+    "category": "打印设备",
+    "status": "new"
+   },
+   "llm_calls": 1,
+   "input_tokens": 285,
+   "output_tokens": 3,
+   "served_model": "deepseek-flash",
+   "cost_cny": 0.000594,
+   "latency_s": 3.244,
+   "ticket_create_s": 0.025,
+   "intent": "qa",
+   "routing_ok": true,
+   "key_points": [],
+   "points_hit": null,
+   "points_total": 0,
+   "correct": null,
+   "judge_error": null
+  }
+ ]
+}

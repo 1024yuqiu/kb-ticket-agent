@@ -1,0 +1,5 @@
+# 本机向量服务 deploy/embed_server.py 的依赖（单独装进 deploy/.venv，不进主线虚拟环境）
+# 版本为 2026-12-12 本机实测通过的版本（Python 3.13）
+onnxruntime==1.32.0
+tokenizers==0.23.3
+numpy==2.5.5
