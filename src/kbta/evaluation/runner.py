@@ -229,7 +229,7 @@ def run(argv: list[str] | None = None) -> int:
         "run_id": run_id, "started_at": started_at, "finished_at": _now(),
         "duration_s": time.monotonic() - t_start,
         "dataset_version": dataset.version, "dataset_created": dataset.created, "dataset_method": dataset.method,
-        "dataset_method_short": "施工方依据 12 篇合成文档人工编写", "fiction_note": dataset.fiction_note,
+        "dataset_method_short": "依据 12 篇合成文档人工编写", "fiction_note": dataset.fiction_note,
         "counts": summary["counts"],
         "llm_model_configured": settings.llm_model, "llm_model_served": pre["served_model"],
         "judge_model_served": judge_usage["model"] or pre["served_model"],

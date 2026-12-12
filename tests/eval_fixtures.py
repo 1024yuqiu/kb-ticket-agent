@@ -46,7 +46,7 @@ def fake_data(wrong: tuple[str, ...] = ("A02",), misanswer_oob: tuple[str, ...] 
         "run_id": "20261211-000000", "started_at": "2026-12-11T20:00:00+08:00",
         "finished_at": "2026-12-11T20:10:00+08:00", "duration_s": 600.0,
         "dataset_version": d.version, "dataset_created": d.created, "dataset_method": d.method,
-        "dataset_method_short": "施工方依据 12 篇合成文档人工编写", "fiction_note": d.fiction_note,
+        "dataset_method_short": "依据 12 篇合成文档人工编写", "fiction_note": d.fiction_note,
         "counts": s["counts"], "llm_model_configured": "deepseek-chat", "llm_model_served": "deepseek-flash",
         "judge_model_served": "deepseek-flash", "embed_model": "bge-m3", "embed_dim": 1024,
         "embed_endpoint_kind": "测试端点", "index_documents": 12, "index_chunks": 132,
